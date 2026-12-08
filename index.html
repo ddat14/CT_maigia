@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ôn Chính Trị" />
+  <title>Ôn Tập Trắc Nghiệm Chính Trị (2026)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --note-bg: rgba(245, 158, 11, 0.11);
+      --note-border: rgba(245, 158, 11, 0.42);
+      --roast-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(245, 158, 11, 0.16));
+      --radius: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-glow: rgba(37, 99, 235, 0.18);
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.11);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.1);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --note-bg: rgba(245, 158, 11, 0.10);
+      --note-border: rgba(217, 119, 6, 0.45);
+      --roast-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(245, 158, 11, 0.12));
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(84px + var(--safe-bottom));
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px;
+    }
+    body.light .topbar {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .topbar-row {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }
+    .brand-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Stats & Progress Bar */
+    .stats-bar {
+      max-width: 780px;
+      margin: 8px auto 0;
+    }
+    .stats-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .stats-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .pill-ok { color: var(--success); }
+    .pill-err { color: var(--danger); }
+    .pill-streak { color: var(--warn); }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+    }
+    .progress-ok {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.25s ease;
+    }
+    .progress-err {
+      height: 100%;
+      background: var(--danger);
+      transition: width 0.25s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* Control Panel */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px var(--primary-glow);
+    }
+
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 600px) {
+      .toggles-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .toggle-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      user-select: none;
+    }
+    .toggle-chip.on {
+      border-color: var(--primary);
+      background: var(--primary-glow);
+      color: var(--text);
+    }
+    .toggle-chip.roast-on {
+      border-color: var(--warn);
+      background: var(--warn-bg);
+    }
+    .toggle-chip.note-on {
+      border-color: var(--warn);
+      background: var(--note-bg);
+    }
+
+    .search-wrap {
+      margin-bottom: 10px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .q-card.is-correct {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .q-card.is-wrong {
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-glow);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .q-orig {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .q-topic {
+      font-size: 11px;
+      color: var(--warn);
+      background: var(--warn-bg);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 19px;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+      filter: grayscale(1) opacity(0.55);
+    }
+    .star-btn.starred {
+      filter: none;
+    }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    /* Inline Study Note Callout right inside Question Card */
+    .inline-note {
+      background: var(--note-bg);
+      border-left: 3px solid var(--warn);
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 11px;
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--text);
+    }
+    .inline-note strong {
+      color: var(--warn);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 14.5px;
+      line-height: 1.42;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: transform 0.08s, border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:active {
+      transform: scale(0.99);
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12.5px;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-glow);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* Roast & Feedback Box */
+    .feedback-box {
+      margin-top: 11px;
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      animation: popIn 0.22s ease-out;
+    }
+    .feedback-box.wrong-fb {
+      background: var(--roast-bg);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .feedback-box.ok-fb {
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .roast-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #fca5a5;
+      margin-bottom: 4px;
+    }
+    body.light .roast-header {
+      color: #b91c1c;
+    }
+
+    .ok-header {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--success);
+      margin-bottom: 3px;
+    }
+
+    .explain-text {
+      color: var(--text);
+      opacity: 0.94;
+      font-size: 13px;
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.3);
+    }
+
+    /* Floating Toast for Mega Roast */
+    .roast-toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 99;
+      width: calc(100% - 28px);
+      max-width: 460px;
+      background: #1e1b2e;
+      color: #fff;
+      border: 1.5px solid #f43f5e;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .roast-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .roast-toast-emoji {
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .roast-toast-body {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .roast-toast-title {
+      font-weight: 800;
+      color: #fda4af;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+    }
+    body.light .bottom-bar {
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .bottom-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-primary {
+      flex: 2;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Score Summary Banner */
+    .exam-result {
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .exam-score {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake {
+      animation: shake 0.32s ease-in-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Roast Toast -->
+  <div id="roastToast" class="roast-toast">
+    <div id="toastEmoji" class="roast-toast-emoji">🚨</div>
+    <div class="roast-toast-body">
+      <div id="toastTitle" class="roast-toast-title">CẢNH BÁO TƯ TƯỞNG</div>
+      <div id="toastMsg">Sai rồi bạn hiền ơi!</div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-badge">CT 2026</span>
+        <span>Trắc Nghiệm Chính Trị</span>
+      </div>
+      <div class="icon-actions">
+        <button id="soundBtn" class="icon-btn" title="Âm thanh">🔊</button>
+        <button id="themeBtn" class="icon-btn" title="Giao diện Sáng/Tối">🌓</button>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stats-meta">
+        <span id="progressLabel">Đã làm: 0 / 157 câu</span>
+        <div class="stats-pills">
+          <span class="pill-ok" id="okCount">✓ 0</span>
+          <span class="pill-err" id="errCount">✕ 0</span>
+          <span class="pill-streak" id="streakCount">🔥 0</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="barOk" class="progress-ok" style="width: 0%"></div>
+        <div id="barErr" class="progress-err" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls -->
+    <section class="controls-card">
+      <div class="mode-switch">
+        <button id="modePractice" class="mode-btn active">⚡ Ôn tập (Chấm ngay)</button>
+        <button id="modeExam" class="mode-btn">📝 Thi thử (Nộp chấm)</button>
+      </div>
+
+      <div class="toggles-grid">
+        <button id="btnShuffleQ" class="toggle-chip">🔀 Đảo câu: Tắt</button>
+        <button id="btnShuffleOpt" class="toggle-chip">🎲 Đảo đáp án: Tắt</button>
+        <button id="btnShowNotes" class="toggle-chip note-on">📌 Lưu ý sẵn: Bật</button>
+        <button id="btnShowKey" class="toggle-chip">👁️ Đáp án nhanh: Tắt</button>
+        <button id="btnRoast" class="toggle-chip roast-on">😈 Trêu sai: Gắt</button>
+        <button id="btnReset" class="toggle-chip">🔄 Làm lại từ đầu</button>
+      </div>
+
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="🔍 Tìm nhanh theo từ khóa hoặc số câu (vd: Lênin, Hồ Chí Minh, 85...)" />
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button class="filter-pill active" data-filter="all">Tất cả (157)</button>
+        <button class="filter-pill" data-filter="unanswered">Chưa làm</button>
+        <button class="filter-pill" data-filter="wrong">Câu sai ❌</button>
+        <button class="filter-pill" data-filter="starred">Đánh dấu ⭐</button>
+      </div>
+    </section>
+
+    <!-- Exam Result Box (Hidden in Practice Mode) -->
+    <div id="examResultBox" class="exam-result" style="display:none;"></div>
+
+    <!-- Questions Container -->
+    <div id="quizList"></div>
+  </main>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button id="scrollTopBtn" class="btn-secondary">⬆️ Lên đầu</button>
+      <button id="mainActionBtn" class="btn-primary">🎲 Trộn & Làm bài mới</button>
+    </div>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [{"orig": 1, "topic": "triet_hoc", "q": "Triết học Mác-Lênin là gì?", "options": ["Là khoa học của mọi khoa học.", "Là khoa học nghiên cứu những quy luật chung nhất của tự nhiên.", "Là khoa học nghiên cứu về con người.", "Là hệ thống tri thức lý luận chung nhất của con người về thế giới, về vị  trí, vai trò của con người trong thế giới ấy."], "ans": 3, "note": "Đừng chọn 'khoa học của mọi khoa học' (quan niệm cổ điển đã lỗi thời); Triết học Mác-Lênin nghiên cứu quy luật chung nhất của cả tự nhiên, xã hội và tư duy.", "explain": "Triết học Mác-Lênin là hệ thống tri thức lý luận chung nhất của con người về thế giới và về vị trí, vai trò của con người trong thế giới ấy."}, {"orig": 2, "topic": "triet_hoc", "q": "Đối tượng của triết học Mác-Lênin?", "options": ["Nghiên cứu thế giới trong tính chỉnh thể và tìm ra bản chất qui luật của nó", "Nghiên cứu thế giới siêu hình", "Nghiên cứu những quy luật của tinh thần", "Nghiên cứu những quy luật của giới tự nhiên"], "ans": 0, "note": "Khác với các ngành khoa học cụ thể chỉ nghiên cứu từng bộ phận, Triết học Mác-Lênin nghiên cứu thế giới trong tính chỉnh thể.", "explain": "Đối tượng của Triết học Mác-Lênin là tiếp tục giải quyết mối quan hệ giữa vật chất và ý thức trên lập trường duy vật biện chứng và nghiên cứu những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy (trong tính chỉnh thể)."}, {"orig": 3, "topic": "triet_hoc", "q": "Chủ nghĩa Mác-Lênin ra đời có sự kế thừa của những tư tưởng khoa học nào?", "options": ["Triết học cổ điển Đức", "Kinh tế chính trị tư sản cổ điển Anh", "Chủ nghĩa xã hội không tưởng Pháp", "Cả A, B và C đều đúng."], "ans": 3, "note": "Đây là 3 nguồn gốc lý luận trực tiếp tạo nên chủ nghĩa Mác-Lênin.", "explain": "Chủ nghĩa Mác-Lênin kế thừa trực tiếp: Triết học cổ điển Đức (Hêghen, Phoiơbắc), Kinh tế chính trị cổ điển Anh (A.Smith, D.Ricardo) và CNXH không tưởng Pháp (Xanh Ximông, Phuriê, R.Ooen)."}, {"orig": 4, "topic": "triet_hoc", "q": "Triết học Mác-Lê nin bao gồm:", "options": ["Chủ nghĩa duy vật và chủ nghĩa duy tâm", "Chủ nghĩa duy vật biện chứng và chủ nghĩa duy tâm", "Chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử.", "Cả A, B và C đều sai."], "ans": 2, "note": "Dễ nhầm với Câu 12 & 140: 'Chủ nghĩa Mác-Lênin' gồm 3 bộ phận, còn riêng 'Triết học Mác-Lênin' chỉ gồm 2 phần!", "explain": "Triết học Mác-Lênin bao gồm Chủ nghĩa duy vật biện chứng và Chủ nghĩa duy vật lịch sử."}, {"orig": 5, "topic": "cnxh_nhanuoc", "q": "Học thuyết Mác-Lênin chỉ ra lực lượng nào tiến hành cách mạng vô sản triệt để nhất?", "options": ["Nông dân", "Giai cấp công nhân", "Tiểu tư sản trí thức", "Tư sản"], "ans": 1, "note": "Giai cấp công nhân không có tư liệu sản xuất riêng, gắn với nền đại công nghiệp nên có tinh thần cách mạng triệt để nhất.", "explain": "Học thuyết Mác-Lênin chỉ ra giai cấp công nhân là lực lượng xã hội tiên tiến nhất, tiến hành cuộc cách mạng vô sản triệt để nhất."}, {"orig": 6, "topic": "triet_hoc", "q": "Khoa học nào là hạt nhân của thế giới quan?", "options": ["Toán học", "Triết học", "Chính trị", "Khoa học tự nhiên"], "ans": 1, "note": "Triết học không đồng nhất với toàn bộ thế giới quan, nhưng giữ vai trò hạt nhân lý luận.", "explain": "Triết học là hạt nhân lý luận của thế giới quan, định hướng cách nhìn nhận và thái độ của con người đối với thế giới."}, {"orig": 7, "topic": "cnxh_nhanuoc", "q": "Mục tiêu cuối cùng của cách mạng XHCN", "options": ["Xóa bỏ chế độ tư hữu", "Giải phóng con người, giải phóng xã hội", "Xóa bỏ chế độ tư bản chủ nghĩa", "Giành chính quyền về tay giai cấp công nhân"], "ans": 1, "note": "Giành chính quyền hay xóa bỏ tư hữu chỉ là bước đi/phương tiện; mục tiêu cuối cùng cao nhất là giải phóng con người.", "explain": "Mục tiêu cuối cùng của cách mạng XHCN là giải phóng con người, giải phóng xã hội khỏi mọi áp bức, bóc lột, bất công."}, {"orig": 8, "topic": "triet_hoc", "q": "Thuộc tính đặc trưng của vật chất theo quan niệm Mác-Lênin là gì?", "options": ["Là một phạm trù triết học", "Là thực tại khách quan tồn tại bên ngoài, không lệ thuộc vào cảm giác", "Là toàn bộ thế giới hiện thực", "Là tất cả những gì tác động vào giác quan ta gây lên cảm giác"], "ans": 1, "note": "Từ khóa chốt hạ của vật chất trong triết học Mác-Lênin là 'thực tại khách quan'.", "explain": "Thuộc tính chung nhất, phổ biến nhất và đặc trưng để phân biệt vật chất với ý thức là thực tại khách quan tồn tại bên ngoài, độc lập và không lệ thuộc vào cảm giác."}, {"orig": 9, "topic": "triet_hoc", "q": "Theo Ph.Ăngghen tính thống nhất thực sự của thế giới là ở:", "options": ["Tính vật chất", "Sự tồn tại cả trong tự nhiên và cả xã hội", "Tính khách quan", "Tính hiện thực"], "ans": 0, "note": "Bẫy kinh điển của Đuyrinh: thế giới thống nhất ở 'tính vật chất', KHÔNG phải ở 'sự tồn tại' hay 'tính hiện thực'.", "explain": "Ph.Ăngghen khẳng định: Tính thống nhất thực sự của thế giới là ở tính vật chất của nó, được chứng minh bởi sự phát triển lâu dài của triết học và khoa học tự nhiên."}, {"orig": 10, "topic": "triet_hoc", "q": "V.I.Lênin đưa ra định nghĩa về vật chất: “Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong …, được … chúng ta chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào …”. Hãy chọn từ điền vào chổ trống để hoàn thiện nội dung của định nghĩa nêu trên:", "options": ["Ý thức", "Cảm giác", "Nhận thức", "Tư tưởng"], "ans": 1, "note": "Mẹo nhớ: Cả 3 chỗ trống trong định nghĩa vật chất của V.I.Lênin đều điền cùng 1 từ 'Cảm giác' (đừng chọn 'Ý thức').", "explain": "Định nghĩa chuẩn của V.I.Lênin: '...được đem lại cho con người trong cảm giác, được cảm giác chúng ta chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào cảm giác'."}, {"orig": 11, "topic": "triet_hoc", "q": "Quan điểm: \"Bản chất của thế giới là ý thức\" là quan điểm của trường phái triết học nào?", "options": ["Duy vật", "Duy tâm", "Nhị nguyên", "Tất cả đều sai"], "ans": 1, "note": "Coi ý thức là cái có trước, quyết định vật chất là lập trường cơ bản của chủ nghĩa duy tâm.", "explain": "Chủ nghĩa duy tâm cho rằng bản chất của thế giới là ý thức/tinh thần; ý thức có trước và sinh ra, quyết định thế giới vật chất."}, {"orig": 12, "topic": "triet_hoc", "q": "Chủ nghĩa Mác – Lênin được hình thành từ 3 bộ phận nào?", "options": ["Triết học Mác – Lênin, Kinh tế chính trị Mác – Lênin, chủ nghĩa xã hội khoa học", "Triết học Mác – Lênin, chính trị học, Logic học", "Chính trị học, chủ nghĩa xã hội khoa học, triết học Mác – Lênin", "Logic học, triết học Mác – Lênin, chủ nghĩa xã hội khoa học."], "ans": 0, "note": "Liên hệ Câu 140 (hỏi số lượng: 3 bộ phận) và tránh nhầm với Câu 4 (Triết học Mác-Lênin gồm 2 phần).", "explain": "Chủ nghĩa Mác-Lênin được cấu thành từ 3 bộ phận lý luận cơ bản: Triết học Mác-Lênin, Kinh tế chính trị Mác-Lênin và Chủ nghĩa xã hội khoa học."}, {"orig": 13, "topic": "triet_hoc", "q": "Ý thức có trước, vật chất có sau, ý thức quyết định vật chất, đây là quan điểm:", "options": ["Duy vật", "Duy tâm", "Nhị nguyên", "Duy tâm chủ quan"], "ans": 1, "note": "Cẩn thận bẫy giữa 'Duy tâm' và 'Duy tâm chủ quan' — đề nói chung về ý thức nên chọn đáp án bao quát 'Duy tâm'.", "explain": "Quan điểm ý thức có trước, vật chất có sau, ý thức quyết định vật chất là nguyên lý cơ bản của chủ nghĩa duy tâm nói chung."}, {"orig": 14, "topic": "triet_hoc", "q": "Theo Ăngghen, hình thức vận động đặc trưng của con người và xã hội loài người là hình thức nào?", "options": ["Vận động sinh học", "Vận động cơ học", "Vận động xã hội", "Vận động lý học"], "ans": 2, "note": "5 hình thức vận động từ thấp đến cao: Cơ học → Vật lý → Hóa học → Sinh học → Xã hội (đặc trưng của loài người).", "explain": "Theo Ph.Ăngghen, vận động xã hội là hình thức vận động cao nhất, đặc trưng riêng cho con người và sự phát triển của xã hội loài người."}, {"orig": 15, "topic": "triet_hoc", "q": "Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc xã hội của ý thức là:", "options": ["Lao động", "Lao động và ngôn ngữ", "Ngôn  ngữ", "Cả a,  b, c  đều sai"], "ans": 1, "note": "Đừng chọn thiếu 1 vế: Nguồn gốc xã hội của ý thức phải gồm ĐỦ cả 2 yếu tố 'Lao động và ngôn ngữ'.", "explain": "Ý thức có nguồn gốc tự nhiên (bộ óc người + thế giới khách quan) và nguồn gốc xã hội (lao động và ngôn ngữ)."}, {"orig": 16, "topic": "ktct", "q": "Phần giá trị dôi ra ngoài giá trị hàng hóa sức lao động trong nền sản xuất tư bản chủ nghĩa gọi là gì?", "options": ["Lợi nhuận", "Chi phí sản xuất", "Chi phí lưu thông", "Giá trị thặng dư"], "ans": 3, "note": "Câu này trùng nguyên văn với Câu 85 (ở Câu 85 đáp án đúng nằm ở vị trí B).", "explain": "Giá trị thặng dư (m) là bộ phận giá trị mới dôi ra ngoài giá trị sức lao động do công nhân làm thuê tạo ra và bị nhà tư bản chiếm không."}, {"orig": 17, "topic": "ktct", "q": "Nội dung (yêu cầu) của quy luật giá trị:", "options": ["Sản xuất, trao đổi tiến hành trên cơ sở hao phí lao động xã hội cần thiết", "Giá cả bằng giá trị của hàng hóa", "Giá cả lên xuống xoay quanh giá trị", "Giá cả hình thành tự phát trên thị trường"], "ans": 0, "note": "Bẫy phân biệt: 'Giá cả lên xuống xoay quanh giá trị' là biểu hiện hoạt động, còn nội dung/yêu cầu cốt lõi là dựa trên 'hao phí lao động xã hội cần thiết'.", "explain": "Nội dung (yêu cầu) của quy luật giá trị đòi hỏi việc sản xuất và trao đổi hàng hóa phải được tiến hành trên cơ sở hao phí lao động xã hội cần thiết (ngang giá)."}, {"orig": 18, "topic": "tthcm", "q": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải đi theo con đường nào?", "options": ["Cách mạng tư sản", "Cách mạng vô sản", "Cách mạng xã hội chủ nghĩa", "Cách mạng ruộng đất"], "ans": 1, "note": "Sau khi khảo sát các cuộc CM tư sản và đọc Luận cương của Lênin (7/1920), Bác khẳng định phải đi theo con đường cách mạng vô sản.", "explain": "Theo Hồ Chí Minh, muốn cứu nước và giải phóng dân tộc không có con đường nào khác con đường cách mạng vô sản."}, {"orig": 19, "topic": "tthcm", "q": "Trong tư tưởng Hồ Chí Minh, nhiệm vụ hàng đầu, trên hết, trước hết của cách mạng Việt Nam là:", "options": ["Giải phóng dân tộc", "Giải phóng giai cấp", "Cách mạng giải phóng dân tộc giành thắng lợi đồng thời với thắng lợi cách mạng vô sản ở chính quốc.", "Thắng lợi của cách mạng vô sản ở thuộc địa phải phụ thuộc vào thắng lợi của cách mạng vô sản ở chính quốc."], "ans": 0, "note": "Ở nước thuộc địa nửa phong kiến như Việt Nam, nhiệm vụ giải phóng dân tộc được đặt lên hàng đầu, trước giải phóng giai cấp.", "explain": "Trong tư tưởng Hồ Chí Minh, giải phóng dân tộc là nhiệm vụ hàng đầu, trên hết, trước hết của cách mạng Việt Nam."}, {"orig": 20, "topic": "tthcm", "q": "Giải phóng dân tộc theo tư tưởng Hồ Chí Minh, xét về thực chất là:", "options": ["Đánh đổ ách áp bức, thống trị của đế quốc, thực dân giành độc lập dân tộc", "Giành độc lập dân tộc, hình thành nhà nước dân tộc độc lập", "Đánh đổ ách áp bức, thống trị của đế quốc, thực dân giành độc lập dân tộc, hình thành nhà nước dân tộc độc lập và tự do lựa chọn con đường phát triển của dân tộc phù hợp với xu thế phát triển của thời đại", "Tất cả đều đúng"], "ans": 2, "note": "Bẫy 'Tất cả đều đúng': Phương án dài nhất bao gồm đủ cả 3 vế (đánh đổ đế quốc + lập nhà nước độc lập + tự do chọn con đường phát triển).", "explain": "Thực chất của giải phóng dân tộc theo Hồ Chí Minh là đánh đổ ách áp bức thống trị của đế quốc, thực dân, giành độc lập dân tộc, lập nhà nước độc lập và tự do lựa chọn con đường phát triển phù hợp xu thế thời đại."}, {"orig": 21, "topic": "tthcm", "q": "“Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy”. Đoạn văn trên trích từ bài viết nào của Hồ Chí Minh:", "options": ["Thư kêu gọi Tổng khởi nghĩa", "Tuyên ngôn độc lập (1945)", "Lời kêu gọi toàn quốc kháng chiến", "Thư gởi đồng bào Nam bộ."], "ans": 1, "note": "Đây là lời thề nổi tiếng ở phần kết bản Tuyên ngôn Độc lập ngày 2/9/1945 (đừng nhầm với Lời kêu gọi toàn quốc kháng chiến 1946).", "explain": "Câu trích nằm ở đoạn kết bản Tuyên ngôn Độc lập do Chủ tịch Hồ Chí Minh đọc tại Quảng trường Ba Đình ngày 2/9/1945."}, {"orig": 22, "topic": "tthcm", "q": "Theo Hồ Chí Minh, đặc trưng kinh tế nổi bật nhất của chủ nghĩa xã hội là gì?", "options": ["Khoa học – kỹ thuật", "Cơ cấu công – nông nghiệp hợp lý.", "Sở hữu về của cải", "Sở hữu xã hội về tư liệu sản xuất"], "ans": 3, "note": "Cẩn thận nhầm giữa 'sở hữu về của cải' và 'sở hữu xã hội (công hữu) về tư liệu sản xuất'.", "explain": "Theo Hồ Chí Minh, đặc trưng kinh tế nổi bật nhất của CNXH là chế độ sở hữu xã hội (công hữu) về tư liệu sản xuất chủ yếu."}, {"orig": 23, "topic": "tthcm", "q": "Truyền thống quý báu nhất của dân tộc Việt Nam được Hồ Chí Minh kế thừa và phát triển là gì?", "options": ["Lòng nhân ái", "Chủ nghĩa yêu nước", "Cần cù lao động.", "Tất cả các truyền thống nêu trên"], "ans": 1, "note": "Bẫy 'Tất cả các truyền thống nêu trên': Truyền thống quý báu nhất, đứng đầu và xuyên suốt lịch sử dân tộc là chủ nghĩa yêu nước.", "explain": "Chủ nghĩa yêu nước là truyền thống quý báu nhất của dân tộc Việt Nam, là cội nguồn sức mạnh và động lực lớn nhất được Hồ Chí Minh kế thừa, phát triển."}, {"orig": 24, "topic": "tthcm", "q": "Hồ Chí Minh đã tiếp thu những yếu tố nào của Phật giáo?", "options": ["Lòng thương người", "Tinh thần cứu khổ, cứu nạn", "Tinh thần từ bi, bác ái", "Tất cả đều đúng"], "ans": 3, "note": "Bác tiếp thu tư tưởng từ bi, bác ái, cứu khổ cứu nạn, nếp sống đạo đức trong sạch của Phật giáo.", "explain": "Hồ Chí Minh tiếp thu những yếu tố tích cực của Phật giáo như lòng thương người, tinh thần từ bi, bác ái, cứu khổ, cứu nạn."}, {"orig": 25, "topic": "tthcm", "q": "Hồ Chí Minh rời Tổ quốc đi tìm đường cứu nước vào năm nào?", "options": ["Năm 1905", "Năm 1911", "Năm 1908", "Năm 1912"], "ans": 1, "note": "Mốc thời gian chuẩn: Ngày 5/6/1911 tại Bến cảng Nhà Rồng (Sài Gòn).", "explain": "Ngày 5/6/1911, Nguyễn Tất Thành rời Bến cảng Nhà Rồng ra đi tìm đường cứu nước."}, {"orig": 26, "topic": "tthcm", "q": "Nhà nước của dân theo tư tưởng Hồ Chí Minh nghĩa là:", "options": ["Mọi quyền lực trong nhà nước và trong xã hội đều thuộc về nhân dân", "Mọi công việc của nhà nước do dân quyết định", "Đại biểu của nhà nước do dân bầu ra", "Cả a, b đều đúng"], "ans": 3, "note": "Phân biệt kỹ với Câu 27: 'CỦA dân' = quyền lực thuộc về dân, việc nhà nước do dân quyết định (Cả a, b); 'DO dân' = dân bầu, đóng thuế, bãi miễn (Cả a, b, c).", "explain": "Nhà nước của dân nghĩa là tất cả mọi quyền lực trong nhà nước và xã hội đều thuộc về nhân dân; mọi công việc của nhà nước do dân quyết định."}, {"orig": 27, "topic": "tthcm", "q": "Nhà nước do dân theo tư tưởng Hồ Chí Minh là:", "options": ["Đại biểu của nhà nước do dân lựa chọn. Nhà nước phải liên hệ chặc chẽ với dân", "Dân ủng hộ, giúp đỡ, đóng thuế để nhà nước chi tiêu, hoạt động", "Dân có quyền kiểm soát, giám sát, bãi miễn nếu đại biểu không làm tròn sự ủy thác của dân", "Cả a, b, c đều đúng"], "ans": 3, "note": "Đối chiếu Câu 26: 'DO dân' gắn với hành động của dân (dân bầu/lựa chọn đại biểu, dân đóng thuế nuôi nhà nước, dân kiểm soát bãi miễn).", "explain": "Nhà nước do dân nghĩa là nhà nước do dân lập nên, dân ủng hộ đóng thuế để hoạt động và dân có quyền kiểm soát, giám sát, bãi miễn đại biểu."}, {"orig": 28, "topic": "tthcm", "q": "Chọn phương án đúng trả lời cho câu hỏi sau: Lực lượng giải phóng dân tộc gồm:", "options": ["Công nhân, nông dân.", "Công nhân, nông dân, trí thức.", "Toàn dân tộc", "Công nhân, tiểu tư sản."], "ans": 2, "note": "Đừng nhầm với 'nền tảng' khối đại đoàn kết (công - nông - trí thức ở Câu 154); lực lượng giải phóng dân tộc là 'Toàn dân tộc'.", "explain": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc là sự nghiệp của toàn dân tộc, trên cơ sở liên minh công - nông làm gốc."}, {"orig": 29, "topic": "duong_loi", "q": "Khi mới thành lập, Đảng ta có tên gọi là gì?", "options": ["Đảng Cộng sản Việt Nam", "Đảng Cộng sản Đông Dương", "Đông Dương cộng sản Đảng", "Đảng Lao động Việt Nam"], "ans": 0, "note": "Mốc đổi tên: 2/1930 thành lập lấy tên 'Đảng Cộng sản Việt Nam'; 10/1930 đổi thành 'Đảng Cộng sản Đông Dương'; 1951 đổi thành 'Đảng Lao động Việt Nam'.", "explain": "Tại Hội nghị hợp nhất đầu năm 1930 do Nguyễn Ái Quốc chủ trì, Đảng ta lấy tên gọi đầu tiên là Đảng Cộng sản Việt Nam."}, {"orig": 30, "topic": "tthcm", "q": "Theo tư tưởng Hồ Chí Minh, Đảng Cộng sản Việt Nam là Đảng của:", "options": ["Giai cấp công nhân", "Nhân dân lao động", "Dân tộc Việt Nam", "Cả a, b, c đều đúng"], "ans": 3, "note": "Đảng mang bản chất giai cấp công nhân, đồng thời đại biểu trung thành cho lợi ích của nhân dân lao động và cả dân tộc Việt Nam.", "explain": "Theo Hồ Chí Minh, Đảng Cộng sản Việt Nam là Đảng của giai cấp công nhân, của nhân dân lao động và của cả dân tộc Việt Nam."}, {"orig": 31, "topic": "cnxh_nhanuoc", "q": "Chọn từ đúng để điền vào chổ trống: “Chỉ có (….) mới giải phóng triệt để giai cấp vô sản và nhân dân lao động khỏi ách áp bức bóc lột, bất công”:", "options": ["Chủ nghĩa xã hội", "Chủ nghĩa Tư bản", "Chủ nghĩa Đế quốc", "Chủ nghĩa thực dân"], "ans": 0, "note": "Cả 3 đáp án còn lại đều là chế độ áp bức, bóc lột; chỉ có Chủ nghĩa xã hội mới giải phóng triệt để con người.", "explain": "Chỉ có chủ nghĩa xã hội mới xóa bỏ chế độ người bóc lột người, giải phóng triệt để giai cấp vô sản và nhân dân lao động."}, {"orig": 32, "topic": "duong_loi", "q": "Cách mạng Tháng Tám đã xóa bỏ chế độ nào ở nước ta?", "options": ["Chế độ phong kiến", "Chế độ chiếm hữu nô lệ", "Chế độ tư bản chủ nghĩa", "Chế độ thuộc địa nửa phong kiến"], "ans": 3, "note": "Không chỉ xóa bỏ chế độ phong kiến đơn thuần mà là chế độ 'thuộc địa nửa phong kiến' kéo dài hơn 80 năm.", "explain": "Cách mạng Tháng Tám năm 1945 đã lật đổ ách thống trị thực dân và chế độ quân chủ chuyên chế, xóa bỏ chế độ thuộc địa nửa phong kiến ở Việt Nam."}, {"orig": 33, "topic": "duong_loi", "q": "Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội là:", "options": ["Bài học lớn bao trùm, xuyên suốt đường lối cách mạng Việt nam và tư tưởng Hồ Chí Minh", "Bài học đoàn kết toàn dân của Đảng", "Kinh nghiệm xây dựng lực lượng cách mạng của Đảng", "Tất cả đều sai"], "ans": 0, "note": "Đây là bài học kinh nghiệm hàng đầu, xuyên suốt quá trình cách mạng Việt Nam.", "explain": "Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội là bài học lớn bao trùm, xuyên suốt đường lối cách mạng Việt Nam và tư tưởng Hồ Chí Minh."}, {"orig": 34, "topic": "duong_loi", "q": "Cách mạng là sự nghiệp của nhân dân, do nhân dân vì nhân dân là:", "options": ["Bài học lấy dân làm gốc", "Kinh nghiệm dựng nước và giữ nước", "Kinh nghiệm xây dựng Đảng", "Cả a, b, c"], "ans": 0, "note": "Bẫy 'Cả a, b, c': Cách mạng là sự nghiệp của nhân dân, do nhân dân và vì nhân dân chính là 'Bài học lấy dân làm gốc'.", "explain": "Khẳng định cách mạng là sự nghiệp của nhân dân, do nhân dân, vì nhân dân là bài học lấy dân làm gốc của Đảng."}, {"orig": 35, "topic": "duong_loi", "q": "Chọn từ đúng để điền vào chỗ trống: “Kiên định mục tiêu độc lập dân tộc và CNXH trên nền tảng chủ nghĩa Mác-Lênin và tư tưởng Hồ Chí Minh” là (….) được đặt ở vị trí hàng đầu qua các nhiệm kỳ đại hội của Đảng:", "options": ["Nhiệm vụ trọng tâm", "Bài học lớn", "Mục tiêu lớn", "Quan trọng"], "ans": 1, "note": "Liên hệ trực tiếp Câu 33: cụm từ điền vào chỗ trống là 'Bài học lớn'.", "explain": "Kiên định mục tiêu độc lập dân tộc và CNXH trên nền tảng chủ nghĩa Mác-Lênin và tư tưởng Hồ Chí Minh là bài học lớn được đặt ở vị trí hàng đầu qua các kỳ Đại hội."}, {"orig": 36, "topic": "duong_loi", "q": "Cao trào giải phóng dân tộc diễn ra ở giai đoạn nào?", "options": ["Năm 1939-1945", "Năm 1936-1939", "Năm 1940-1945", "Năm 1936-1940"], "ans": 0, "note": "Phân biệt 3 giai đoạn: 1930–1931 (cao trào CM đầu tiên); 1936–1939 (phong trào dân chủ); 1939–1945 (cao trào giải phóng dân tộc).", "explain": "Cao trào giải phóng dân tộc diễn ra trong giai đoạn 1939–1945, dẫn tới thắng lợi của Cách mạng Tháng Tám năm 1945."}, {"orig": 37, "topic": "duong_loi", "q": "Đâu là kết quả tổng hợp của các phong trào cách mạng diễn ra trong 15 năm sau ngày thành lập Đảng?", "options": ["Cách mạng Tháng Tám năm 1945 và việc thành lập Nhà Nước Cộng hòa Miền Nam Việt Nam", "Cách mạng Tháng Tám năm 1945 và việc thành lập Nhà Nước Việt Nam Cộng Hòa", "Cách mạng Tháng Tám năm 1945 và việc thành lập Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam", "Cách mạng Tháng Tám năm 1945 thành công và việc thành lập Nhà  Nước Việt Nam Dân chủ Cộng Hòa"], "ans": 3, "note": "Cẩn thận tên gọi Nhà nước năm 1945: 'Việt Nam Dân chủ Cộng hòa' (tên 'Cộng hòa xã hội chủ nghĩa Việt Nam' có từ năm 1976).", "explain": "15 năm sau khi thành lập Đảng (1930–1945), kết quả tổng hợp là thắng lợi của Cách mạng Tháng Tám năm 1945 và sự ra đời của Nhà nước Việt Nam Dân chủ Cộng hòa."}, {"orig": 38, "topic": "ktct", "q": "Nguyên nhân tồn tại nhiều thành phần kinh tế trong thời kỳ quá độ ở nước ta là do:", "options": ["Do trình độ LLSX còn nhiều thang bậc khác nhau, còn nhiều quan hệ sở hữu về TLSX", "Do xã hội cũ để lại", "Do quá trình cải tạo và xây dựng QHSX mới", "Tất cả đều sai"], "ans": 0, "note": "Theo quy luật QHSX phù hợp với trình độ LLSX: LLSX nước ta còn nhiều trình độ khác nhau nên tất yếu tồn tại nhiều hình thức sở hữu và nhiều thành phần kinh tế.", "explain": "Nguyên nhân khách quan tồn tại cơ cấu kinh tế nhiều thành phần trong thời kỳ quá độ là do trình độ lực lượng sản xuất còn nhiều thang bậc khác nhau, còn nhiều quan hệ sở hữu về tư liệu sản xuất."}, {"orig": 39, "topic": "cnxh_nhanuoc", "q": "Đặc điểm cơ bản của thời kỳ quá độ lên CNXH ở nước ta là:", "options": ["Nhiều thành phần xã hội đan xen tồn tại", "Lực lượng sản xuất chưa phát triển", "Năng suất lao động thấp", "Từ một nền sản xuất nhỏ đi lên CNXH bỏ qua chế độ TBCN"], "ans": 3, "note": "Phân biệt với Câu 41: Câu 39 hỏi đặc điểm 'cơ bản' ở nước ta (từ sản xuất nhỏ bỏ qua TBCN); Câu 41 hỏi đặc điểm 'nổi bật' (đan xen cái cũ và cái mới).", "explain": "Đặc điểm cơ bản của thời kỳ quá độ lên CNXH ở Việt Nam là đi lên từ một nền sản xuất nhỏ, lạc hậu, bỏ qua chế độ tư bản chủ nghĩa."}, {"orig": 40, "topic": "cnxh_nhanuoc", "q": "Nội dung của Thời kỳ quá độ lên CNXH là gì:", "options": ["Là cuộc cải biến cách mạng về kinh tế", "Là cuộc cải biến cách mạng về chính trị", "Là cuộc cải biến cách mạng tư tưởng và văn hóa", "Tất cả đều đúng"], "ans": 3, "note": "Thời kỳ quá độ là cuộc cải biến cách mạng toàn diện trên cả 3 lĩnh vực: kinh tế, chính trị và tư tưởng - văn hóa.", "explain": "Nội dung của thời kỳ quá độ lên CNXH bao gồm cải biến cách mạng sâu sắc trên cả lĩnh vực kinh tế, chính trị và tư tưởng - văn hóa."}, {"orig": 41, "topic": "cnxh_nhanuoc", "q": "Đặc điểm nổi bật của Thời kỳ quá độ lên CNXH là thời kỳ:", "options": ["Tồn tại cái cũ", "Tồn tại “đan xen” giữa cái cũ và cái mới", "Cái mới xuất hiện", "Mất đi cái cũ"], "ans": 1, "note": "Từ khóa nhận diện đặc điểm nổi bật của thời kỳ quá độ là sự tồn tại 'đan xen' giữa cái cũ và cái mới.", "explain": "Đặc điểm nổi bật của thời kỳ quá độ lên CNXH là những nhân tố của xã hội mới và những tàn tích của xã hội cũ tồn tại đan xen lẫn nhau, đấu tranh với nhau."}, {"orig": 42, "topic": "cnxh_nhanuoc", "q": "Đâu không phải là khó khăn trên con đường quá độ lên CNXH ở nước ta?", "options": ["Nước ta quá độ lên CNXH bỏ qua chế độ TBCN", "LLSX rất thấp", "Các thế lực thường xuyên chống phá", "Sự phát triển của cách mạng khoa học công nghệ"], "ans": 3, "note": "Chú ý từ phủ định 'không phải là khó khăn': Cách mạng khoa học - công nghệ là thời cơ, thuận lợi của thời đại.", "explain": "Sự phát triển mạnh mẽ của cách mạng khoa học - công nghệ là điều kiện thuận lợi, thời cơ để nước ta rút ngắn quá trình công nghiệp hóa, không phải khó khăn."}, {"orig": 43, "topic": "ktct", "q": "Cơ cấu kinh tế nhiều thành phần có vai trò gì?", "options": ["Cho phép khai thác, sử dụng có hiệu quả các yếu tố sản xuất các nguồn lực và tiềm năng của nền kinh tế", "Thúc đẩy kinh tế hàng hóa phát triển, khoa học, công nghệ phát triển nhanh", "Làm cho năng suất lao động tăng, kinh tế tăng trưởng nhanh và hiệu quả", "Tất cả đều sai"], "ans": 0, "note": "Vai trò trực tiếp và bao trùm của kinh tế nhiều thành phần là khai thác, sử dụng hiệu quả mọi nguồn lực và tiềm năng của nền kinh tế.", "explain": "Cơ cấu kinh tế nhiều thành phần cho phép khai thác, huy động và sử dụng có hiệu quả các yếu tố sản xuất, các nguồn lực và tiềm năng của nền kinh tế."}, {"orig": 44, "topic": "cnxh_nhanuoc", "q": "So với các nền dân chủ trước đây, dân chủ XHCN có điểm khác biệt cơ bản nào?", "options": ["Không còn mang tính giai cấp", "Là nền dân chủ phi lịch sử", "Là nền dân chủ thuần túy", "Là nền dân chủ rộng rãi cho giai cấp công nhân và nhân dân lao động"], "ans": 3, "note": "Dân chủ XHCN vẫn mang tính giai cấp và tính lịch sử; điểm khác biệt cơ bản là phục vụ đại đa số (công nhân và nhân dân lao động).", "explain": "So với các nền dân chủ trước đây (chỉ phục vụ thiểu số giai cấp thống trị), dân chủ XHCN là nền dân chủ rộng rãi cho giai cấp công nhân và nhân dân lao động."}, {"orig": 45, "topic": "ktct", "q": "Hiện nay trong nền kinh tế thị trường ở nước ta, nhà nước có chức năng kinh tế gì?", "options": ["Đảm bảo ổn định kinh tế xã hội; tạo lập khuôn khổ pháp luật cho hoạt động kinh tế", "Định hướng phát triển kinh tế và điều tiết các hoạt động kinh tế làm cho kinh tế tăng trưởng ổn định, hiệu quả", "Hạn chế, khắc phục mặt tiêu cực của cơ chế thị trường", "Tất cả đều đúng"], "ans": 3, "note": "Nhà nước tạo lập khuôn khổ pháp luật, định hướng - điều tiết vĩ mô và khắc phục khuyết tật của cơ chế thị trường.", "explain": "Trong nền kinh tế thị trường định hướng XHCN ở Việt Nam, Nhà nước thực hiện đầy đủ các chức năng tạo môi trường pháp lý, định hướng điều tiết và hạn chế mặt tiêu cực của thị trường."}, {"orig": 46, "topic": "cnxh_nhanuoc", "q": "Tiến lên CNXH bỏ qua chế độ TBCN, nhưng không thể bỏ qua:", "options": ["Những thành tựu văn minh mà nhân loại đạt được trong CNTB, đăc biệt là khoa học công nghệ", "Những thành tựu của kinh tế thị trường", "Những tính quy luật của sự phát triển LLSX", "Cả a, b, c đều sai"], "ans": 0, "note": "Bỏ qua chế độ TBCN nhưng phải tiếp thu, kế thừa những thành tựu văn minh nhân loại đạt được dưới CNTB, đặc biệt là khoa học - công nghệ.", "explain": "Đại hội IX khẳng định quá độ lên CNXH bỏ qua chế độ TBCN không thể bỏ qua những thành tựu văn minh mà nhân loại đã đạt được trong CNTB, đặc biệt là khoa học và công nghệ."}, {"orig": 47, "topic": "cnxh_nhanuoc", "q": "Chủ nghĩa Mác - Lênin chia phương thức sản xuất cộng sản chủ nghĩa thành mấy giai đoạn?", "options": ["Hai giai đoạn: Chủ nghĩa xã hội và Chủ nghĩa cộng sản", "Ba giai đoạn: Thời kì quá độ, Chủ nghĩa xã hội và Chủ nghĩa cộng sản", "Bốn giai đoạn: Thời kì quá quá độ, Chủ nghĩa xã hội, Chủ nghĩa xã hội phát triển và Chủ nghĩa cộng sản", "Tất cả đều sai"], "ans": 0, "note": "Bẫy số lượng: Chủ nghĩa Mác-Lênin chia hình thái KT-XH CSCN làm 2 giai đoạn (CNXH và CNCS), không cộng thời kỳ quá độ thành 3!", "explain": "Theo C.Mác và V.I.Lênin, phương thức sản xuất (hình thái KT-XH) cộng sản chủ nghĩa phát triển qua 2 giai đoạn: giai đoạn thấp là Chủ nghĩa xã hội và giai đoạn cao là Chủ nghĩa cộng sản."}, {"orig": 48, "topic": "duong_loi", "q": "Những yếu tố quan trọng để củng cố và phát triển khối đại đoàn kết toàn dân tộc là:", "options": ["Phát huy dân chủ và phát huy chủ nghĩa yêu nước", "Thực hiện dân chủ và phát huy chủ nghĩa yêu nước", "Thực hiện dân chủ", "Phát huy chủ nghĩa yêu nước"], "ans": 0, "note": "Cẩn thận phân biệt giữa 'Phát huy dân chủ' và 'Thực hiện dân chủ' — đáp án chuẩn trong đề cương là 'Phát huy dân chủ và phát huy chủ nghĩa yêu nước'.", "explain": "Phát huy dân chủ XHCN và phát huy chủ nghĩa yêu nước, truyền thống đại đoàn kết là những yếu tố quan trọng để củng cố khối đại đoàn kết toàn dân tộc."}, {"orig": 49, "topic": "cnxh_nhanuoc", "q": "Hành vi nào dưới đây không phải là hình thức dân chủ trực tiếp?", "options": ["Ứng cử đại biểu Hội đồng nhân dân phường", "Nhân dân tham gia thảo luận, góp ý kiến sửa đổi Hiến pháp", "Nhân dân tham gia giám sát, kiểm tra hoạt động của cơ quan nhà nước ở địa phương", "Đại biểu Quốc hội thay mặt nhân dân tham gia xây dựng các đạo luật"], "ans": 3, "note": "Từ khóa 'thay mặt nhân dân' chính là hình thức dân chủ gián tiếp (dân chủ đại diện), không phải dân chủ trực tiếp.", "explain": "Việc Đại biểu Quốc hội thay mặt nhân dân thực hiện quyền lập pháp là hình thức dân chủ gián tiếp (dại diện); các hành vi còn lại đều do nhân dân trực tiếp thực hiện."}, {"orig": 50, "topic": "triet_hoc", "q": "Chọn câu trả lời đúng:", "options": ["Động vật bậc cao cũng có ý thức như con người", "Ý thức chỉ có ở con người", "Người máy cũng có ý thức như con người", "Cả A, B, C đều sai"], "ans": 1, "note": "Động vật bậc cao chỉ có tâm lý động vật; người máy chỉ mô phỏng xử lý thông tin; ý thức chỉ có ở con người.", "explain": "Ý thức là thuộc tính đặc biệt của một dạng vật chất có tổ chức cao là bộ óc con người, gắn liền với lao động và ngôn ngữ."}, {"orig": 51, "topic": "triet_hoc", "q": "Theo Ăngghen, vật chất có mấy hình thức vận động cơ bản?", "options": ["Hai", "Ba", "Bốn", "Năm"], "ans": 3, "note": "5 hình thức vận động cơ bản: Cơ học, Vật lý, Hóa học, Sinh học và Xã hội.", "explain": "Ph.Ăngghen khái quát 5 hình thức vận động cơ bản của vật chất từ thấp đến cao: cơ học, vật lý, hóa học, sinh học và xã hội."}, {"orig": 52, "topic": "triet_hoc", "q": "Quy luật phủ định của phủ định vạch ra khuynh hướng của sự phát triển của sự vật như thế nào?", "options": ["Theo đường thẳng", "Theo đường bằng phẳng", "Theo đường tròn", "Theo đường xoáy ốc."], "ans": 3, "note": "Phát triển không theo đường thẳng tắp hay vòng tròn khép kín mà theo 'đường xoáy ốc' (tiến lên, kế thừa ở bậc cao hơn).", "explain": "Quy luật phủ định của phủ định chỉ rõ khuynh hướng phát triển của sự vật, hiện tượng diễn ra theo đường xoáy ốc."}, {"orig": 53, "topic": "triet_hoc", "q": "Theo quan điểm triết học Mác, ý thức là:", "options": ["Hình ảnh của thế giới khách quan", "Hình ảnh phản ánh sự vận động và phát triển của thế giới khách quan", "Là một phần chức năng của bộ óc con người", "Là hình ảnh phản ánh sáng tạo lại hiện thức khách quan"], "ans": 3, "note": "Từ khóa ăn điểm trong bản chất của ý thức là phản ánh 'sáng tạo' hiện thực khách quan.", "explain": "Theo triết học Mác-Lênin, ý thức là hình ảnh chủ quan của thế giới khách quan, là sự phản ánh tích cực, tự giác, sáng tạo hiện thực khách quan vào bộ óc người."}, {"orig": 54, "topic": "triet_hoc", "q": "Chọn câu trả lời đúng với quan điểm của triết học Mác – Lênin:", "options": ["Ý thức có nguồn gốc từ mọi dạng vật chất giống như gan tiết ra mật", "Ý thức của con người là hiện tượng bẩm sinh", "Ý thức con người trực tiếp hình thành từ lao động sản xuất vật chất của xã hội", "Cả A, B ,C đều đúng"], "ans": 2, "note": "Phương án 'óc tiết ra ý thức giống gan tiết ra mật' là sai lầm của chủ nghĩa duy vật tầm thường.", "explain": "Ý thức con người không phải bẩm sinh cũng không tự nhiên sinh ra như dịch tiết sinh học, mà trực tiếp hình thành thông qua hoạt động lao động sản xuất vật chất và giao tiếp xã hội."}, {"orig": 55, "topic": "triet_hoc", "q": "Sự thống nhất giữa lượng và chất được thể hiện trong phạm trù nào?", "options": ["Độ", "Nhảy vọt", "Điểm nút", "Tất cả đều sai"], "ans": 0, "note": "Phân biệt ngay với Câu 56: 'Độ' là khoảng giới hạn thống nhất giữa lượng và chất; 'Điểm nút' là bước ngoặt làm chất đổi.", "explain": "Độ là phạm trù triết học chỉ khoảng giới hạn mà trong đó sự thay đổi về lượng chưa làm thay đổi căn bản về chất của sự vật (sự thống nhất giữa lượng và chất)."}, {"orig": 56, "topic": "triet_hoc", "q": "Phạm trù nào nói lên bước ngoặt của sự thay đổi về lượng đưa đến thay đổi về chất?", "options": ["Độ", "Nhảy vọt", "Điểm nút", "Tất cả đều sai"], "ans": 2, "note": "Đối chiếu Câu 55: Tại 'Điểm nút', sự tích lũy về lượng đạt tới giới hạn tạo nên bước ngoặt thay đổi về chất.", "explain": "Điểm nút là phạm trù chỉ thời điểm, giới hạn mà tại đó sự thay đổi về lượng đã đủ làm thay đổi căn bản về chất của sự vật (bước ngoặt của sự biến đổi)."}, {"orig": 57, "topic": "triet_hoc", "q": "Ý thức có vai trò gì? Xác định câu trả lời đúng nhất theo quan điểm của chủ nghĩa duy vật biện chứng?", "options": ["Ý thức tự nó chỉ làm thay đổi tư tưởng. Do đó ý thức hoàn toàn không có vai trò gì đối với thực tiễn.", "Vai trò thực sự của ý thức là sự phản ánh sáng tạo thực tại khách quan và đồng thời có sự tác động trở lại thực tại đó thông qua hoạt động thực tiễn của con người.", "Ý thức là các phụ thuộc vào nguồn gốc sinh ra nó vì thế chỉ có vật chất là cái năng động tích cực.", "Cả A, B, C đều sai."], "ans": 1, "note": "Ý thức không tự trực tiếp làm biến đổi thế giới vật chất mà phải thông qua hoạt động thực tiễn của con người.", "explain": "Ý thức phản ánh sáng tạo thực tại khách quan và tác động trở lại thực tại khách quan thông qua hoạt động thực tiễn của con người."}, {"orig": 58, "topic": "triet_hoc", "q": "Phủ định biện chứng là:", "options": ["Sự thay thế cái cũ bằng cái mới", "Phủ định làm cho sự vật vận động thụt lùi, đi xuống, tan rã, nó không tạo điều kiện cho sự phát triển", "Sự phủ định có kế thừa và tạo điều kiện cho phát triển", "Tất cả các câu đều sai"], "ans": 2, "note": "Hai đặc trưng cốt lõi của phủ định biện chứng là tính khách quan và tính kế thừa (tạo điều kiện cho sự phát triển).", "explain": "Phủ định biện chứng là sự tự thân phủ định, có tính kế thừa những yếu tố tích cực của cái cũ để tạo điều kiện cho sự phát triển tiến lên."}, {"orig": 59, "topic": "triet_hoc", "q": "Các thiết chế như Nhà nước, Đảng, chính trị… là các yếu tố thuộc phạm trù nào?", "options": ["Cơ sở hạ tầng", "Quan hệ sản xuất", "Kiến trúc thượng tầng", "Lực lượng sản xuất"], "ans": 2, "note": "Đừng nhầm 'Cơ sở hạ tầng' trong triết học với đường sá, cầu cống! Nhà nước, Đảng, pháp luật thuộc 'Kiến trúc thượng tầng'.", "explain": "Kiến trúc thượng tầng là toàn bộ hệ thống kết cấu các hình thái ý thức xã hội cùng với các thiết chế chính trị - xã hội tương ứng như Nhà nước, Đảng phái, giáo hội..."}, {"orig": 60, "topic": "triet_hoc", "q": "Tư liệu sản xuất đặc trưng trong phương thức sản xuất phong kiến là:", "options": ["Hầm mỏ", "Đất đai", "Máy móc cơ khí", "Xí nghiệp, nhà xưởng"], "ans": 1, "note": "Trong phương thức sản xuất phong kiến, nền kinh tế chủ yếu là nông nghiệp nên đất đai (ruộng đất) là tư liệu sản xuất đặc trưng.", "explain": "Tư liệu sản xuất chủ yếu, đặc trưng trong phương thức sản xuất phong kiến là đất đai (ruộng đất)."}, {"orig": 61, "topic": "duong_loi", "q": "Sự gắn kết giữa độc lập dân tộc và CNXH chính là con đường:", "options": ["Tất yếu khách quan", "Duy nhất đúng", "Duy nhất", "Tất yếu"], "ans": 1, "note": "Cẩn thận phân biệt giữa 'Tất yếu khách quan' và 'Duy nhất đúng' — đáp án chuẩn trong đề cương là 'Duy nhất đúng'.", "explain": "Thực tiễn lịch sử cách mạng Việt Nam khẳng định sự gắn kết giữa độc lập dân tộc và chủ nghĩa xã hội là con đường duy nhất đúng."}, {"orig": 62, "topic": "duong_loi", "q": "Giai cấp nào không đại diện tham gia lãnh đạo các cuộc khởi nghĩa, phong trào yêu nước từ năm 1858 đến năm 1930?", "options": ["Nông dân", "Tư sản", "Công nhân", "Trí thức"], "ans": 2, "note": "Trước năm 1930, giai cấp công nhân chưa trưởng thành thành lực lượng lãnh đạo độc lập (chỉ giữ vai trò lãnh đạo từ khi Đảng ra đời năm 1930).", "explain": "Từ năm 1858 đến trước năm 1930, các phong trào yêu nước do sĩ phu phong kiến, nông dân, tư sản và tiểu tư sản trí thức lãnh đạo; giai cấp công nhân chưa đại diện lãnh đạo."}, {"orig": 63, "topic": "duong_loi", "q": "Nguyên nhân chính dẫn đến các phong trào yêu nước trước năm 1930 đều đi đến thất bại?", "options": ["Sự khủng hoảng về đường lối cứu nước", "Ý thức chủ quan, khinh địch", "Không đoàn kết được nhân dân", "Sự tương quan lực lượng của ta và địch"], "ans": 0, "note": "Nguyên nhân sâu xa và chủ yếu nhất khiến các phong trào yêu nước cuối thế kỷ XIX – đầu thế kỷ XX thất bại là khủng hoảng về đường lối cứu nước.", "explain": "Các phong trào yêu nước trước năm 1930 đều thất bại chủ yếu do sự khủng hoảng, bế tắc về đường lối cứu nước và giai cấp lãnh đạo."}, {"orig": 64, "topic": "duong_loi", "q": "Các thế lực thù địch sử dụng chiến lược “diễn biến hòa bình” chống phá sự nghiệp xây dựng Tổ quốc Xã hội chủ nghĩa của nhân dân ta trên phương diện nào?", "options": ["Kinh tế", "Chính trị-xã hội", "Văn hóa, tư tưởng", "Tất cả các câu đều đúng."], "ans": 3, "note": "'Diễn biến hòa bình' chống phá toàn diện trên cả kinh tế, chính trị - xã hội và văn hóa, tư tưởng.", "explain": "Các thế lực thù địch thực hiện chiến lược 'diễn biến hòa bình' chống phá toàn diện trên tất cả các lĩnh vực: kinh tế, chính trị - xã hội, văn hóa, tư tưởng, quốc phòng - an ninh."}, {"orig": 65, "topic": "duong_loi", "q": "Hãy điền vào chỗ trống để biết Văn kiện Đại hội Đảng toàn quốc lần thứ IX (04/2001) xác định mục tiêu chung của thời kỳ quá độ lên chủ nghĩa xã hội ở nước ta là gì: “độc lập dân tộc gắn liền với chủ nghĩa xã hội, dân giàu, nước mạnh, xã hội công bằng, [……], văn minh”?", "options": ["Tiến bộ", "Dân chủ", "Bình đẳng", "Phát triển"], "ans": 1, "note": "Đại hội IX (4/2001) bổ sung từ 'Dân chủ' thành: 'dân giàu, nước mạnh, xã hội công bằng, dân chủ, văn minh'.", "explain": "Văn kiện Đại hội IX (2001) bổ sung tiêu chí 'dân chủ' vào mục tiêu tổng quát của thời kỳ quá độ lên CNXH ở Việt Nam."}, {"orig": 66, "topic": "ktct", "q": "Phát triển kinh tế là:", "options": ["Tăng GDP theo thời gian gắn liền với thay đổi chất lượng cuộc sống", "Mức tăng GDP cao và ổn định về chính trị", "GDP/người tăng gắn liền với trình độ dân trí cao", "Tất cả đều đúng"], "ans": 0, "note": "Phân biệt: 'Tăng trưởng kinh tế' chỉ là tăng GDP/GNP; còn 'Phát triển kinh tế' phải gắn tăng trưởng với chuyển dịch cơ cấu và nâng cao chất lượng cuộc sống.", "explain": "Phát triển kinh tế là quá trình tăng trưởng kinh tế (tăng GDP theo thời gian) gắn liền với hoàn thiện cơ cấu kinh tế, tiến bộ xã hội và nâng cao chất lượng cuộc sống."}, {"orig": 67, "topic": "duong_loi", "q": "Chiến tranh kiểu mới ngày nay là những gì", "options": ["Chiến tranh thông tin, mạng;", "Sử dụng sức mạnh mềm như kinh tế, ngoại giao", "Chiến lược diễn biến hòa bình;", "Cả A, B và C đều đúng"], "ans": 3, "note": "Chiến tranh kiểu mới ngày nay kết hợp chiến tranh thông tin, không gian mạng, sức mạnh mềm và 'diễn biến hòa bình'.", "explain": "Các hình thái chiến tranh kiểu mới hiện nay bao gồm chiến tranh thông tin, chiến tranh mạng, sử dụng sức mạnh mềm (kinh tế, ngoại giao) và chiến lược 'diễn biến hòa bình'."}, {"orig": 68, "topic": "duong_loi", "q": "Củng cố quốc phòng, giữ vững an ninh quốc gia là nhiệm vụ?", "options": ["Lâu dài, phức tạp", "Trọng yếu, thường xuyên", "Khó khăn", "Phức tạp."], "ans": 1, "note": "Phân biệt với Câu 69: Câu 68 hỏi tính chất nhiệm vụ ('Trọng yếu, thường xuyên'), Câu 69 hỏi chủ thể thực hiện ('Tất cả các ý trên').", "explain": "Củng cố quốc phòng, giữ vững an ninh quốc gia là nhiệm vụ trọng yếu, thường xuyên của Đảng, Nhà nước và toàn dân."}, {"orig": 69, "topic": "duong_loi", "q": "Củng cố quốc phòng, giữ vững an ninh quốc gia là nhiệm vụ của?", "options": ["Đảng, Nhà nước", "Hệ thống chính trị", "Toàn dân", "Tất cả các ý trên."], "ans": 3, "note": "Đối chiếu Câu 68: Quốc phòng toàn dân, an ninh nhân dân là trách nhiệm của Đảng, Nhà nước, cả hệ thống chính trị và toàn dân.", "explain": "Củng cố quốc phòng, giữ vững an ninh quốc gia là sự nghiệp và nhiệm vụ của Đảng, Nhà nước, hệ thống chính trị và toàn dân."}, {"orig": 70, "topic": "triet_hoc", "q": "Theo Ph.Ăngghen, hình thức vận động nào nói lên sự tương tác của các nguyên tử, các quá trình hóa hợp và phân giải?", "options": ["Cơ học", "Lý học", "Xã hội", "Hóa học"], "ans": 3, "note": "Từ khóa nhận diện: tương tác của các nguyên tử, quá trình hóa hợp và phân giải -> Vận động hóa học.", "explain": "Theo Ph.Ăngghen, vận động hóa học biểu hiện ở sự tương tác giữa các nguyên tử, các quá trình hóa hợp và phân giải các chất."}, {"orig": 71, "topic": "triet_hoc", "q": "Phạm trù nào thể hiện mối quan hệ giữa con người và tự nhiên trong quá trình sản xuất?", "options": ["Phương thức sản xuất", "Quan hệ sản xuất", "Lực lượng sản xuất", "Tư liệu sản xuất"], "ans": 2, "note": "LLSX = quan hệ giữa con người và tự nhiên (mặt tự nhiên - Câu 83); QHSX = quan hệ giữa người với người (mặt xã hội - Câu 153).", "explain": "Lực lượng sản xuất biểu hiện mối quan hệ giữa con người với giới tự nhiên trong quá trình sản xuất vật chất."}, {"orig": 72, "topic": "triet_hoc", "q": "Nhà nước đầu tiên trong lịch sử là kiểu nhà nước nào?", "options": ["Nhà nước phong kiến", "Nhà nước chủ nô", "Nhà nước tư sản", "Nhà nước vô sản"], "ans": 1, "note": "Xã hội cộng sản nguyên thủy chưa có giai cấp và nhà nước; kiểu nhà nước đầu tiên ra đời cùng chế độ chiếm hữu nô lệ là Nhà nước chủ nô.", "explain": "Khi chế độ tư hữu xuất hiện và xã hội phân chia thành giai cấp đối kháng, kiểu nhà nước đầu tiên ra đời trong lịch sử là Nhà nước chủ nô."}, {"orig": 73, "topic": "ktct", "q": "Giá cả lớn hơn giá trị khi:", "options": ["Cung bằng cầu", "Cung nhỏ hơn cầu", "Cung lớn hơn cầu", "Cả a, b, c đều sai"], "ans": 1, "note": "Hàng khan hiếm (Cung < Cầu) thì người mua cạnh tranh đẩy giá lên -> Giá cả > Giá trị (đối chiếu Câu 74 & 105).", "explain": "Theo quy luật cung - cầu, khi cung nhỏ hơn cầu (hàng hóa khan hiếm), giá cả thị trường sẽ lớn hơn giá trị hàng hóa."}, {"orig": 74, "topic": "ktct", "q": "Giá cả nhỏ hơn giá trị khi:", "options": ["Cung bằng cầu", "Cung nhỏ hơn cầu", "Cung lớn hơn cầu", "Cả a, b, c đều sai"], "ans": 2, "note": "Hàng dư thừa (Cung > Cầu) thì người bán hạ giá để tiêu thụ -> Giá cả < Giá trị.", "explain": "Theo quy luật cung - cầu, khi cung lớn hơn cầu (hàng hóa dư thừa), giá cả thị trường sẽ nhỏ hơn giá trị hàng hóa."}, {"orig": 75, "topic": "tthcm", "q": "Chọn phương án trả lời đúng nhất với tư tưởng Hồ Chí Minh:", "options": ["Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng sáng tạo chủ nghĩa Mác – Lênin vào điều kiện thực tế ở nước ta.", "Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện thực tế ở nước ta.", "Tư tưởng Hồ Chí Minh là kết quả của sự phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện thực tế ở nước ta.", "Tư tưởng Hồ Chí Minh là kết quả của việc học tập và vận dụng chủ nghĩa Mác - Lênin vào điều kiện thực tế ở nước ta"], "ans": 1, "note": "Bẫy câu chữ rất sát! Phải có ĐỦ cả 2 vế 'vận dụng và phát triển sáng tạo' (Văn kiện Đại hội XI).", "explain": "Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác-Lênin vào điều kiện cụ thể của nước ta."}, {"orig": 76, "topic": "tthcm", "q": "Theo Hồ Chí Minh, nội dung của nền giáo dục mới là gì?", "options": ["Giáo dục toàn diện cả đức, trí, thể, mỹ.", "Giáo dục tư tưởng chính trị", "Giáo dục thái độ lao động", "Giáo dục tri thức văn hóa."], "ans": 0, "note": "Liên hệ trực tiếp với Câu 77 ngay bên dưới ('Nội dung giáo dục theo tư tưởng Hồ Chí Minh' -> 'Toàn diện').", "explain": "Theo Hồ Chí Minh, nền giáo dục mới phải thực hiện giáo dục toàn diện cả đức, trí, thể, mỹ."}, {"orig": 77, "topic": "tthcm", "q": "Nội dung giáo dục theo tư tưởng Hồ Chí Minh là gì:", "options": ["Văn hóa", "Chính trị", "Khoa học - kĩ thuật, chuyên môn nghiệp vụ", "Toàn diện"], "ans": 3, "note": "Đối chiếu Câu 76: Nội dung giáo dục theo tư tưởng Hồ Chí Minh mang tính toàn diện (văn hóa, chính trị, khoa học kỹ thuật, đạo đức, thể chất, thẩm mỹ).", "explain": "Nội dung giáo dục theo tư tưởng Hồ Chí Minh là giáo dục toàn diện."}, {"orig": 78, "topic": "duong_loi", "q": "Cách mạng khoa học - công nghệ tác động mạnh mẽ tới điều gì?", "options": ["Kinh tế, chính trị, văn hóa, xã hội, trở thành xu thế lớn của thế giới hiện đại.", "Tác động tới kinh tế", "Tác động tới chính trị", "Tác động tới văn hóa, xã hội."], "ans": 0, "note": "Phương án A bao hàm đầy đủ cả kinh tế, chính trị, văn hóa, xã hội và xu thế phát triển của thế giới hiện đại.", "explain": "Cuộc cách mạng khoa học - công nghệ tác động mạnh mẽ, sâu rộng tới mọi lĩnh vực kinh tế, chính trị, văn hóa, xã hội và trở thành xu thế lớn của thế giới hiện đại."}, {"orig": 79, "topic": "duong_loi", "q": "Mục đích của Đảng Cộng sản Việt Nam là xây dựng nước Việt Nam như thế nào?", "options": ["Xây dựng nước Việt Nam trở thành nước XHCN và cuối cùng là cộng  sản chủ nghĩa.", "Xây dựng nước Việt Nam độc lập, dân chủ, giàu mạnh, xã hội công bằng, văn minh.", "Xây dựng nước Việt Nam độc lập, dân chủ, giàu mạnh, xã hội công bằng, văn minh, không còn người bóc lột người, thực hiện thành công CNXH và cuối cùng là chủ nghĩa cộng sản.", "Xây dựng nước Việt Nam độc lập và cuối cùng là nước xã hội chủ nghĩa."], "ans": 2, "note": "Trích chuẩn Điều lệ Đảng Cộng sản Việt Nam — chọn phương án đầy đủ nhất.", "explain": "Mục đích của Đảng là xây dựng nước Việt Nam độc lập, dân chủ, giàu mạnh, xã hội công bằng, văn minh, không còn người bóc lột người, thực hiện thành công CNXH và cuối cùng là chủ nghĩa cộng sản."}, {"orig": 80, "topic": "cnxh_nhanuoc", "q": "Quyền con người, quyền và nghĩa vụ cơ bản của công dân được Nhà nước ghi nhận ở đâu?", "options": ["Luật", "Nghị định", "Hiến pháp", "Thông tư"], "ans": 2, "note": "Hiến pháp là đạo luật gốc có hiệu lực pháp lý cao nhất ghi nhận quyền con người, quyền và nghĩa vụ cơ bản của công dân.", "explain": "Quyền con người, quyền và nghĩa vụ cơ bản của công dân được Nhà nước ghi nhận trang trọng trong Hiến pháp."}, {"orig": 81, "topic": "duong_loi", "q": "Nội dung nào dưới đây thuộc quan điểm phát triển giáo dục và đào tạo?", "options": ["Chủ động và tích cực hội nhập kinh tế quốc tế", "Củng cố và tăng cường quan hệ với các nước", "Xây dựng tiềm lực khoa học và công nghệ", "Chủ động và tích cực hội nhập quốc tế về giáo dục và đào tạo"], "ans": 3, "note": "Bẫy ở phương án A ('hội nhập kinh tế quốc tế')! Câu hỏi hỏi về giáo dục và đào tạo nên phải chọn D.", "explain": "Theo Nghị quyết 29-NQ/TW, một trong những quan điểm chỉ đạo phát triển giáo dục là chủ động và tích cực hội nhập quốc tế về giáo dục và đào tạo."}, {"orig": 82, "topic": "triet_hoc", "q": "Theo Ph.Ăngghen, hình thức vận động nào nói lên sự thay thế các phương thức sản xuất trong quá trình phát triển của xã hội loài người?", "options": ["Cơ học", "Lý học", "Xã hội", "Hóa học"], "ans": 2, "note": "Sự vận động, biến đổi và thay thế các phương thức sản xuất trong lịch sử nhân loại thuộc hình thức vận động xã hội.", "explain": "Theo Ph.Ăngghen, vận động xã hội là hình thức vận động biểu hiện qua sự biến đổi, thay thế các phương thức sản xuất và hình thái kinh tế - xã hội."}, {"orig": 83, "topic": "triet_hoc", "q": "Mặt tự nhiên của phương thức sản xuất là gì?", "options": ["Quan hệ sản xuất", "Kiến trúc thượng tầng", "Cơ sở hạ tầng", "Lực lượng sản xuất"], "ans": 3, "note": "Đối chiếu Câu 153: Mặt tự nhiên của phương thức sản xuất là Lực lượng sản xuất; mặt xã hội là Quan hệ sản xuất.", "explain": "Lực lượng sản xuất là mặt tự nhiên của phương thức sản xuất, phản ánh năng lực thực tiễn của con người trong quá trình tác động vào tự nhiên."}, {"orig": 84, "topic": "cnxh_nhanuoc", "q": "Nước ta có bao nhiêu dân tộc cùng nhau chung sống?", "options": ["49", "54", "52", "56"], "ans": 1, "note": "Con số chuẩn: Việt Nam có 54 dân tộc anh em cùng chung sống (dân tộc Kinh và 53 dân tộc thiểu số).", "explain": "Cộng đồng các dân tộc Việt Nam gồm 54 dân tộc cùng sinh sống đoàn kết trên lãnh thổ Việt Nam."}, {"orig": 85, "topic": "ktct", "q": "Phần giá trị dôi ra ngoài giá trị hàng hóa sức lao động trong nền sản xuất tư bản chủ nghĩa gọi là gì?", "options": ["Lợi nhuận", "Chi phí lưu thông", "Giá trị thặng dư", "Chi phí sản xuất"], "ans": 1, "note": "Câu này trùng nguyên văn nội dung Câu 16, chỉ đổi vị trí đáp án đúng sang B.", "explain": "Phần giá trị dôi ra ngoài giá trị hàng hóa sức lao động trong nền sản xuất tư bản chủ nghĩa là giá trị thặng dư."}, {"orig": 86, "topic": "tthcm", "q": "Trong quá trình hình thành và phát triển tư tưởng Hồ Chí Minh, thời kỳ nào là thời kỳ vượt qua thử thách, kiên trì giữ vững lập trường cách mạng?", "options": ["1911 – 1920", "1921 – 1930", "1930 – 1941", "1941 – 1969"], "ans": 2, "note": "Mẹo nhớ 3 mốc hay hỏi: 1921–1930 (hình thành cơ bản - Câu 141); 1930–1941 (vượt qua thử thách - Câu 86); 1941–1969 (phát triển, hoàn thiện - Câu 101).", "explain": "Giai đoạn 1930–1941 là thời kỳ Hồ Chí Minh vượt qua thử thách, sóng gió, kiên trì giữ vững đường lối, phương pháp cách mạng Việt Nam đúng đắn."}, {"orig": 87, "topic": "tthcm", "q": "Con người theo quan niệm của Hồ Chí Minh là:", "options": ["Động lực của cách mạng", "Vốn quý của cách mạng", "Vốn quý nhất, nhân tố quyết định thành công của cách mạng", "Vốn quý nhất, nhân tố quan trọng của cách mạng"], "ans": 2, "note": "Phân biệt C và D: trong tư tưởng Hồ Chí Minh, con người là 'vốn quý nhất, nhân tố quyết định' (không chỉ là 'nhân tố quan trọng').", "explain": "Theo Hồ Chí Minh, con người là vốn quý nhất, là nhân tố quyết định thành công của sự nghiệp cách mạng."}, {"orig": 88, "topic": "tthcm", "q": "Trong Mặt trận dân tộc thống nhất, Đảng Cộng sản là:", "options": ["Thành viên của Mặt trận dân tộc thống nhất", "Lực lượng lãnh đạo Mặt trận dân tộc thống nhất", "Vừa là thành viên, vừa là lực lượng lãnh đạo Mặt trận dân tộc thống nhất", "Đại biểu của giai cấp công nhân trong Mặt trận dân tộc thống nhất"], "ans": 2, "note": "Đảng vừa là một thành viên bình đẳng trong Mặt trận, vừa là lực lượng lãnh đạo Mặt trận bằng đường lối đúng đắn.", "explain": "Trong Mặt trận dân tộc thống nhất, Đảng Cộng sản Việt Nam vừa là thành viên, vừa là lực lượng lãnh đạo Mặt trận."}, {"orig": 89, "topic": "duong_loi", "q": "Yếu tố nào góp phần hình thành “xã hội thông tin”?", "options": ["Công nghệ thông tin", "Điện thoại", "Ti vi", "Máy vi tính"], "ans": 0, "note": "Sự phát triển bùng nổ của công nghệ thông tin và truyền thông là yếu tố trực tiếp hình thành 'xã hội thông tin'.", "explain": "Công nghệ thông tin là yếu tố nền tảng thúc đẩy chuyển đổi số và hình thành 'xã hội thông tin'."}, {"orig": 90, "topic": "duong_loi", "q": "Để một đất nước phát triển, nhân tố nào giữ vai trò quyết định?", "options": ["Khoa học - công nghệ", "Kinh tế tri thức", "“Xã hội thông tin”", "Con người"], "ans": 3, "note": "Mọi nguồn lực vật chất hay khoa học công nghệ đều do con người sáng tạo và làm chủ; nhân tố con người luôn giữ vai trò quyết định.", "explain": "Trong các nguồn lực phát triển đất nước, nguồn lực con người giữ vai trò trung tâm và quyết định."}, {"orig": 91, "topic": "duong_loi", "q": "Nguyên nhân nào dẫn đến quá trình toàn cầu hóa?", "options": ["Phân công lao động xã hội quốc tế phát triển mạnh mẽ", "Do sự mở rộng lãnh thổ của các quốc gia lớn", "Do chiến tranh", "Do các nước lớn quyết định"], "ans": 0, "note": "Toàn cầu hóa là xu thế khách quan nảy sinh từ sự phát triển cao của lực lượng sản xuất và phân công lao động xã hội quốc tế.", "explain": "Nguyên nhân sâu xa dẫn tới quá trình toàn cầu hóa là sự phát triển mạnh mẽ của lực lượng sản xuất và phân công lao động xã hội quốc tế."}, {"orig": 92, "topic": "duong_loi", "q": "Quan niệm về giáo dục và mục tiêu đào tạo ngày nay là gì?", "options": ["Truyền thụ kiến thức", "Tăng học lý thuyết", "Chú trọng thực hành", "Xây dựng xã hội học tập, học tập suốt đời"], "ans": 3, "note": "Liên hệ Câu 127: Giáo dục hiện đại hướng tới hệ thống giáo dục mở, học tập suốt đời và xây dựng xã hội học tập.", "explain": "Quan niệm hiện đại về giáo dục và mục tiêu đào tạo ngày nay là xây dựng xã hội học tập và học tập suốt đời."}, {"orig": 93, "topic": "duong_loi", "q": "Đầu tư cho lĩnh vực nào được gọi là đầu tư ứng trước, đầu tư chiều sâu, đầu tư cho phát triển?", "options": ["Y tế", "Khoa học - công nghệ", "Sản xuất", "Giáo dục và đào tạo"], "ans": 3, "note": "Liên hệ Câu 128: Đầu tư cho giáo dục và đào tạo là đầu tư cho phát triển, được ưu tiên đi trước.", "explain": "Đầu tư cho giáo dục và đào tạo được xác định là đầu tư ứng trước, đầu tư chiều sâu và đầu tư cho sự phát triển bền vững."}, {"orig": 94, "topic": "duong_loi", "q": "Nền tảng tư tưởng, kim chỉ nam cho mọi hành động của Đảng ta là:", "options": ["Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH.", "Chủ nghĩa Mác-Lênin.", "Tư tưởng Hồ Chí Minh", "Chủ nghĩa Mác-Lênin và Tư tưởng Hồ Chí Minh"], "ans": 3, "note": "Từ Đại hội VII (1991), Đảng khẳng định lấy cả Chủ nghĩa Mác-Lênin và Tư tưởng Hồ Chí Minh làm nền tảng tư tưởng.", "explain": "Đảng Cộng sản Việt Nam lấy Chủ nghĩa Mác-Lênin và Tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho mọi hành động."}, {"orig": 95, "topic": "duong_loi", "q": "Kết hợp kinh tế - văn hóa xã hội với quốc phòng anh ninh là mối quan hệ:", "options": ["Phối hợp", "Hỗ trợ", "Biện chứng", "Phụ thuộc"], "ans": 2, "note": "Kinh tế - xã hội và quốc phòng - an ninh tác động qua lại, làm tiền đề cho nhau -> mối quan hệ biện chứng.", "explain": "Kết hợp phát triển kinh tế - văn hóa - xã hội với tăng cường quốc phòng - an ninh là mối quan hệ biện chứng, gắn bó hữu cơ với nhau."}, {"orig": 96, "topic": "duong_loi", "q": "Hiện nay chủ nghĩa đế quốc và các thế lực thù địch sử dụng chiến lược chủ yếu nào để chống lại nước ta?", "options": ["Chiến lược kinh tế", "Chiến lược ngoại giao", "Chiến lược diễn biến hòa bình", "Chiến lược hội nhập."], "ans": 2, "note": "Chiến lược chủ yếu hiện nay của các thế lực thù địch nhằm chống phá chế độ XHCN là 'diễn biến hòa bình'.", "explain": "Hiện nay chủ nghĩa đế quốc và các thế lực thù địch sử dụng chiến lược 'diễn biến hòa bình' là phương thức chủ yếu để chống phá cách mạng nước ta."}, {"orig": 97, "topic": "duong_loi", "q": "Cuộc tiến công chiến lược mùa xuân 1972 cùng với thắng lợi to lớn của trận Điện Biên Phủ trên không, chúng ta đã buộc Mỹ phải ký:", "options": ["Hiện định Pari về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam", "Hiệp định Giơnevơ về chấm dứt chiến tranh lập lại hòa bình ở Việt Nam", "Hiệp định Giơnevơ chủ quyền độc lập ở Việt Nam", "Tất cả đều sai"], "ans": 0, "note": "Sau trận 'Điện Biên Phủ trên không' cuối năm 1972, Mỹ buộc phải ký Hiệp định Pari ngày 27/1/1973 (đừng nhầm Hiệp định Giơnevơ năm 1954). (Đề gốc gõ nhầm 'Hiện định Pari').", "explain": "Thắng lợi của cuộc tiến công chiến lược năm 1972 và chiến thắng 'Điện Biên Phủ trên không' đã buộc Mỹ ký Hiệp định Pari (27/1/1973) về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam."}, {"orig": 98, "topic": "duong_loi", "q": "Độc lập dân tộc gắn liền với CNXH là con đường mà:", "options": ["Bác Hồ lựa chọn", "Đảng ta lựa chọn", "Nhân dân lựa chọn", "Bác Hồ, Đảng và Nhân dân ta lựa chọn"], "ans": 3, "note": "Độc lập dân tộc gắn liền với CNXH là sự lựa chọn lịch sử của Bác Hồ, của Đảng và của toàn thể Nhân dân ta.", "explain": "Con đường độc lập dân tộc gắn liền với chủ nghĩa xã hội là sự lựa chọn đúng đắn của Chủ tịch Hồ Chí Minh, của Đảng và Nhân dân Việt Nam."}, {"orig": 99, "topic": "tthcm", "q": "Phẩm chất đạo đức cơ bản của con người Việt Nam trong thời đại mới theo tư tưởng Hồ Chí Minh là:", "options": ["Trung với nước, hiếu với dân. Yêu thương con người", "Cần, kiệm, liêm, chính, chí công vô tư", "Có tinh thần quốc tế trong sáng", "Cả a, b, c đều đúng"], "ans": 3, "note": "Gồm trọn bộ 4 chuẩn mực đạo đức cách mạng theo tư tưởng Hồ Chí Minh.", "explain": "Các phẩm chất đạo đức cơ bản của con người Việt Nam theo tư tưởng Hồ Chí Minh gồm: Trung với nước, hiếu với dân; Yêu thương con người; Cần, kiệm, liêm, chính, chí công vô tư; Tinh thần quốc tế trong sáng."}, {"orig": 100, "topic": "tthcm", "q": "Theo Hồ Chí Minh muốn xây chủ nghĩa xã hội, trước hết cần có:", "options": ["Cơ sở vật chất vững chắc", "Con người năng động, sáng tạo", "Con người xã hội chủ nghĩa", "Chế độ công hữu về tư liệu sản xuất"], "ans": 2, "note": "Câu nói nổi tiếng của Chủ tịch Hồ Chí Minh năm 1961: 'Muốn xây dựng chủ nghĩa xã hội, trước hết cần có những con người xã hội chủ nghĩa'.", "explain": "Theo Hồ Chí Minh, muốn xây dựng chủ nghĩa xã hội, trước hết cần có những con người xã hội chủ nghĩa."}, {"orig": 101, "topic": "tthcm", "q": "Trong quá trình hình thành và phát triển tư tưởng Hồ Chí Minh, thời kỳ nào là Tư tưởng Hồ Chí Minh tiếp tục phát triển, hoàn thiện?", "options": ["1911 – 1920", "1921 – 1930", "1930 – 1941", "1941 – 1969"], "ans": 3, "note": "Giai đoạn 1941–1969 là thời kỳ Bác về nước trực tiếp lãnh đạo cách mạng, kháng chiến và xây dựng đất nước -> tư tưởng tiếp tục phát triển, hoàn thiện.", "explain": "Thời kỳ 1941–1969 là giai đoạn tư tưởng Hồ Chí Minh tiếp tục phát triển, hoàn thiện cùng thực tiễn cách mạng Việt Nam."}, {"orig": 102, "topic": "triet_hoc", "q": "Cấu trúc của lực lượng sản xuất bao gồm:", "options": ["Người lao động và tư liệu sản xuất", "Người lao động và công cụ lao động", "Người lao động và đối tượng lao động", "Tư liệu sản xuất và đối tượng lao động"], "ans": 0, "note": "LLSX gồm 2 bộ phận cơ bản: Người lao động và Tư liệu sản xuất (trong đó TLSX gồm đối tượng lao động và tư liệu lao động).", "explain": "Cấu trúc của lực lượng sản xuất bao gồm người lao động (với kỹ năng, tri thức, kinh nghiệm) và tư liệu sản xuất."}, {"orig": 103, "topic": "triet_hoc", "q": "Thước đo trình độ phát triển của lực lượng sản xuất là:", "options": ["Năng suất lao động", "Khoa học", "Nhận thức", "Công cụ lao động"], "ans": 0, "note": "Đừng nhầm với 'Công cụ lao động' (yếu tố động nhất); thước đo tổng hợp phản ánh trình độ phát triển của LLSX là 'Năng suất lao động'.", "explain": "Năng suất lao động xã hội là thước đo quan trọng nhất phản ánh trình độ phát triển của lực lượng sản xuất."}, {"orig": 104, "topic": "triet_hoc", "q": "Quan hệ sản xuất tác động thúc đẩy sự phát triển lực lượng sản xuất khi:", "options": ["Quan hệ sản xuất phù hợp lực lượng sản xuất", "Quan hệ sản xuất lạc hậu hơn so với lực lượng sản xuất", "Quan hệ sản xuất tiến bộ hơn so với lực lượng sản xuất", "Khi đó là quan hệ sản xuất ưu việt"], "ans": 0, "note": "Đối chiếu Câu 116: QHSX thúc đẩy LLSX phát triển khi QHSX phù hợp với trình độ phát triển của LLSX.", "explain": "Theo quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất, khi QHSX phù hợp sẽ mở đường, thúc đẩy LLSX phát triển."}, {"orig": 105, "topic": "ktct", "q": "Giá cả bằng giá trị khi:", "options": ["Cung bằng cầu", "Cung nhỏ hơn cầu", "Cung lớn hơn cầu", "Cả a, b, c đều sai"], "ans": 0, "note": "Khi Cung = Cầu, thị trường cân bằng nên giá cả trùng khớp với giá trị hàng hóa (đối chiếu Câu 73 & 74).", "explain": "Theo quy luật cung - cầu, khi cung bằng cầu thì giá cả hàng hóa bằng giá trị của nó."}, {"orig": 106, "topic": "duong_loi", "q": "Nội dung quan trọng xây dựng quân đội, công an vững mạnh về chính trị là?", "options": ["Tuyệt đối trung thành với nhân dân", "Tuyệt đối trung thành với Tổ quốc, với Đảng, Nhà nước và nhân dân", "Tuyệt đối trung thành với Tổ quốc", "Tuyệt đối trung thành với Đảng."], "ans": 1, "note": "Chọn phương án đầy đủ cả 4 đối tượng: tuyệt đối trung thành với Tổ quốc, với Đảng, Nhà nước và nhân dân.", "explain": "Xây dựng Quân đội nhân dân và Công an nhân dân vững mạnh về chính trị trước hết là giữ vững sự lãnh đạo của Đảng, tuyệt đối trung thành với Tổ quốc, Đảng, Nhà nước và nhân dân."}, {"orig": 107, "topic": "duong_loi", "q": "Các mối đe dọa an ninh phi truyền thống là gì?", "options": ["An ninh tài chính", "An ninh năng lượng", "Biến đổi khí hậu", "Các đáp án đều đúng."], "ans": 3, "note": "An ninh phi truyền thống bao gồm biến đổi khí hậu, an ninh tài chính, an ninh năng lượng, an ninh mạng, dịch bệnh...", "explain": "Các mối đe dọa an ninh phi truyền thống hiện nay bao gồm an ninh tài chính, an ninh năng lượng, biến đổi khí hậu, an ninh mạng, dịch bệnh..."}, {"orig": 108, "topic": "duong_loi", "q": "Bổ sung từ còn thiếu vào chỗ trống: “Trong quá trình lãnh đạo cách mạng Việt Nam, Đảng ta luôn luôn xác định phát huy sức mạnh ……. là nguồn lực chủ yếu để tranh giành độc lập dân tộc, xây dựng và bảo vệ tổ quốc”?", "options": ["Toàn dân tộc", "Toàn dân", "Dân tộc", "Nhân dân"], "ans": 1, "note": "Bẫy chữ rất sát giữa 'Toàn dân tộc' và 'Toàn dân' — câu trích trong đề cương dùng cụm từ 'sức mạnh toàn dân'.", "explain": "Đảng ta luôn xác định phát huy sức mạnh toàn dân là nguồn lực chủ yếu để giành độc lập dân tộc, xây dựng và bảo vệ Tổ quốc."}, {"orig": 109, "topic": "duong_loi", "q": "Phương hướng cơ bản trong việc cải cách bộ máy hành chính ở Việt Nam hiện nay?", "options": ["Tổ chức bộ máy một cách chi tiết, bằng cách gia tăng số lượng các cơ quan các cấp để kịp thời giải quyết những vấn đề nhỏ nhất của đời sống", "Tăng số lượng cán bộ công chức các cấp để bảo đảm giải quyết nhanh chóng sự vụ nhân dân", "Bố trí cơ cấu tổ chức bộ máy tinh gọn, năng động và quản lý có hiệu lực và hiệu quả hơn", "Đáp án a và b đúng"], "ans": 2, "note": "Cải cách hành chính hướng tới bộ máy tinh gọn, hoạt động hiệu lực, hiệu quả (không phình to biên chế).", "explain": "Phương hướng cơ bản của cải cách bộ máy hành chính ở Việt Nam hiện nay là bố trí cơ cấu tổ chức tinh gọn, năng động, nâng cao hiệu lực và hiệu quả quản lý."}, {"orig": 110, "topic": "duong_loi", "q": "Ai là tổng Bí thư đầu tiên của Đảng Cộng sản Việt Nam?", "options": ["Hồ Chí Minh", "Trần Văn Cung", "Trần Phú", "Lê Hồng Phong"], "ans": 2, "note": "Đồng chí Trần Phú được bầu làm Tổng Bí thư đầu tiên của Đảng tại Hội nghị Trung ương lần thứ nhất (tháng 10/1930).", "explain": "Đồng chí Trần Phú là Tổng Bí thư đầu tiên của Đảng Cộng sản Việt Nam (được bầu tại Hội nghị Trung ương tháng 10/1930)."}, {"orig": 111, "topic": "duong_loi", "q": "Điền từ còn thiếu vào chỗ trống: Đảng Cộng sản Việt Nam ra đời là sản phẩm của sự kết hợp chủ nghĩa Mác-Lênin, với phong trào công nhân và [……] ở nước ta vào những năm cuối thập kỷ của thế kỷ XX.", "options": ["Chủ nghĩa yêu nước", "Phong trào yêu nước", "Truyền thống yêu nước", "Truyền thống dân tộc"], "ans": 1, "note": "Bẫy chữ: Phải là 'Phong trào yêu nước' (3 nhân tố: Chủ nghĩa Mác-Lênin + Phong trào công nhân + Phong trào yêu nước), không phải 'Chủ nghĩa yêu nước'.", "explain": "Đảng Cộng sản Việt Nam ra đời là sản phẩm của sự kết hợp chủ nghĩa Mác-Lênin với phong trào công nhân và phong trào yêu nước Việt Nam."}, {"orig": 112, "topic": "duong_loi", "q": "Trên lĩnh vực kinh tế đối ngoại, từ năm 1989 Đảng chủ trương", "options": ["Xóa bỏ tình trạng độc quyền mang tính chất cửa quyền trong sản xuất và trong kinh doanh xuất nhập khẩu", "Nhà nước độc quyền ngoại thương và trung ương thống nhất quản lý công tác ngoại thương", "A và B sai", "A và B đúng"], "ans": 0, "note": "Phương án B ('Nhà nước độc quyền ngoại thương') là cơ chế bao cấp trước Đổi mới, nên B sai kéo theo D sai.", "explain": "Từ năm 1989, trong lĩnh vực kinh tế đối ngoại, Đảng chủ trương xóa bỏ tình trạng độc quyền mang tính chất cửa quyền trong sản xuất và kinh doanh xuất nhập khẩu."}, {"orig": 113, "topic": "duong_loi", "q": "Đại hội lần thứ X, Đảng đã có chủ trương:", "options": ["Chủ động và tích cực hội nhập kinh tế quốc tế", "Tích cực hội nhập kinh tế quốc tế", "Tích cực hòa nhập kinh tế quốc tế", "Chủ động quan hệ với tất cả các quốc gia trên thế giới"], "ans": 0, "note": "Đại hội IX nêu 'chủ động hội nhập kinh tế quốc tế'; Đại hội X (2006) bổ sung thêm 'và tích cực' thành 'Chủ động và tích cực hội nhập kinh tế quốc tế'.", "explain": "Đại hội đại biểu toàn quốc lần thứ X (2006) của Đảng xác định chủ trương: Chủ động và tích cực hội nhập kinh tế quốc tế."}, {"orig": 114, "topic": "duong_loi", "q": "Phương châm của Đại Hội Đảng lần thứ IX: “Việt Nam [……] là bạn, là [……] của các nước trong cộng đồng quốc tế, phấn đấu vì hòa bình, độc lập và phát triển”.", "options": ["muốn - đối tác", "đã, đang và sẽ - đối tác tin cậy", "chấp nhận - đối tác", "sẵn sàng - đối tác tin cậy"], "ans": 3, "note": "Mẹo nhớ mốc: Đại hội VII là 'muốn là bạn'; Đại hội IX (2001) nâng lên thành 'sẵn sàng là bạn, là đối tác tin cậy'.", "explain": "Phương châm đối ngoại của Đại hội IX (2001): 'Việt Nam sẵn sàng là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế, phấn đấu vì hòa bình, độc lập và phát triển'."}, {"orig": 115, "topic": "ktct", "q": "Tiền làm chức năng tiền tệ thế giới:", "options": ["Phương tiện mua hàng", "Thanh toán quốc tế", "Di chuyển của cải", "Tất cả các phương án trên đều đúng"], "ans": 3, "note": "Tiền tệ thế giới thực hiện chức năng làm phương tiện mua hàng, phương tiện thanh toán quốc tế và di chuyển của cải giữa các quốc gia.", "explain": "Khi thực hiện chức năng tiền tệ thế giới, tiền dùng làm phương tiện mua hàng, phương tiện thanh toán quốc tế và công cụ di chuyển của cải từ nước này sang nước khác."}, {"orig": 116, "topic": "triet_hoc", "q": "QHSX tác động kìm hãm sự phát triển LLSX khi:", "options": ["QHSX phù hợp LLSX", "QHSX lạc hậu hơn so với LLSX", "QHSX tiến bộ hơn so với LLSX", "Cả b và c đúng"], "ans": 3, "note": "Cả khi QHSX lạc hậu hơn lẫn khi QHSX 'vượt trước' (tiến bộ giả tạo, thoát ly trình độ thực tế của LLSX) đều kìm hãm LLSX phát triển.", "explain": "Quan hệ sản xuất kìm hãm sự phát triển của lực lượng sản xuất khi nó không phù hợp — tức là lạc hậu hơn hoặc 'tiến bộ' vượt trước một cách giả tạo so với trình độ của LLSX."}, {"orig": 117, "topic": "triet_hoc", "q": "Những yếu tố nào trong đó các yếu tố sau không thuộc QHSX", "options": ["Quan hệ giữa người đối với việc góp vốn vào công ty", "Quan hệ giữa người tổ chức và quản lý của công ty", "Quan hệ giữa người và tự nhiên", "Quan hệ giữa người phân phối tiền lương và phúc lợi"], "ans": 2, "note": "QHSX là quan hệ giữa người với người (sở hữu, quản lý, phân phối); còn 'Quan hệ giữa người và tự nhiên' thuộc Lực lượng sản xuất (Câu 71).", "explain": "Quan hệ giữa người và tự nhiên thuộc phạm trù Lực lượng sản xuất; Quan hệ sản xuất chỉ bao gồm các quan hệ kinh tế giữa người với người."}, {"orig": 118, "topic": "duong_loi", "q": "Phát triển giáo dục và đào tạo là sự nghiệp của:", "options": ["Đảng, Nhà nước và của toàn dân", "Đảng và Nhà nước", "Bộ Giáo dục và Đào tạo", "Nhà nước và Bộ Giáo dục Đào tạo"], "ans": 0, "note": "Nghị quyết 29-NQ/TW khẳng định phát triển giáo dục và đào tạo là sự nghiệp của Đảng, Nhà nước và của toàn dân.", "explain": "Phát triển giáo dục và đào tạo là sự nghiệp của Đảng, của Nhà nước và của toàn dân."}, {"orig": 119, "topic": "duong_loi", "q": "Muốn củng cố quốc phòng, giữ vững an ninh quốc gia phải?", "options": ["Nâng cao đời sống nhân dân", "Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc văn hóa dân tộc", "Kiên quyết, kiên trì đấu tranh bảo vệ vững chắc tổ quốc VNXHCN", "Mở rộng quan hệ quốc tế."], "ans": 2, "note": "Kiên quyết, kiên trì đấu tranh bảo vệ vững chắc độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ là yêu cầu trực tiếp của quốc phòng - an ninh.", "explain": "Muốn củng cố quốc phòng, giữ vững an ninh quốc gia phải kiên quyết, kiên trì đấu tranh bảo vệ vững chắc Tổ quốc Việt Nam XHCN."}, {"orig": 120, "topic": "duong_loi", "q": "Tổ chức nào có vai trò rất quan trọng trong sự nghiệp đại đoàn kết toàn dân tộc xây dựng và bảo vệ Tổ quốc?", "options": ["Hội Cựu Chiến Binh", "Đoàn thanh niên", "Mặt trận Tổ quốc Việt Nam", "Mặt trận Tổ quốc và các đoàn thể nhân dân"], "ans": 3, "note": "Bẫy ở C ('Mặt trận Tổ quốc Việt Nam'): Phương án D đầy đủ và chuẩn xác nhất là 'Mặt trận Tổ quốc và các đoàn thể nhân dân'.", "explain": "Mặt trận Tổ quốc Việt Nam và các đoàn thể nhân dân giữ vai trò rất quan trọng trong việc tập hợp, phát huy sức mạnh đại đoàn kết toàn dân tộc."}, {"orig": 121, "topic": "cnxh_nhanuoc", "q": "Cấu trúc cơ bản của hệ thống chính trị xã hội chủ nghĩa Việt Nam bao gồm:", "options": ["Đảng cộng sản, nhà nước xã hội chủ nghĩa", "Đảng cộng sản Việt Nam, nhà nước xã hội chủ nghĩa, các tổ chức xã hội chính trị", "Đảng cộng sản, nhà nước xã hội chủ nghĩa, hệ thống pháp luật", "Cả ba đều đúng"], "ans": 1, "note": "Hệ thống chính trị XHCN Việt Nam gồm 3 bộ phận cấu thành: Đảng Cộng sản Việt Nam, Nhà nước XHCN và các tổ chức chính trị - xã hội (MTTQ và các đoàn thể).", "explain": "Cấu trúc cơ bản của hệ thống chính trị XHCN Việt Nam bao gồm: Đảng Cộng sản Việt Nam, Nhà nước XHCN và Mặt trận Tổ quốc cùng các tổ chức chính trị - xã hội."}, {"orig": 122, "topic": "tthcm", "q": "Chủ tịch Hồ Chí Minh lần đầu tiên từ nước ngoài trở về Tổ quốc vào thời gian nào?", "options": ["Năm 1930", "Năm 1944", "Năm 1941", "Năm 1945"], "ans": 2, "note": "Ngày 28/1/1941, sau 30 năm bôn ba tìm đường cứu nước (1911–1941), Bác Hồ trở về Pác Bó (Cao Bằng).", "explain": "Chủ tịch Hồ Chí Minh lần đầu tiên từ nước ngoài trở về Tổ quốc vào ngày 28/1/1941 tại Pác Bó, Cao Bằng."}, {"orig": 123, "topic": "triet_hoc", "q": "Chọn câu đúng: Nguồn gốc của sự hình thành và phân chia giai cấp trong xã hội là do:", "options": ["Sắc tộc", "Tài năng", "Tôn giáo", "Kinh tế"], "ans": 3, "note": "Nguyên nhân sâu xa của giai cấp là sự phát triển của LLSX tạo ra của dư, nguyên nhân trực tiếp là chế độ tư hữu về TLSX -> đều thuộc nguyên nhân kinh tế.", "explain": "Theo chủ nghĩa Mác-Lênin, nguồn gốc sâu xa và trực tiếp dẫn tới sự hình thành và phân chia giai cấp trong xã hội là do nguyên nhân kinh tế (sự xuất hiện của dư và chế độ tư hữu về tư liệu sản xuất)."}, {"orig": 124, "topic": "triet_hoc", "q": "Theo quan niệm của chủ nghĩa Mác – Lênin, yếu tố nào giữ vai trò quyết định cho sự tồn tại và phát triển của xã hội?", "options": ["Tôn giáo", "Sản xuất vật chất", "Khoa học", "Chính trị."], "ans": 1, "note": "Sản xuất vật chất là cơ sở tồn tại và phát triển của xã hội loài người (liên hệ Câu 145 & 152).", "explain": "Theo chủ nghĩa duy vật lịch sử, sản xuất vật chất giữ vai trò quyết định đối với sự tồn tại và phát triển của xã hội."}, {"orig": 125, "topic": "cnxh_nhanuoc", "q": "Cơ chế vận hành của hệ thống chính trị nước ta là gì?", "options": ["Nhà nước lãnh đạo, Đảng quản lý, nhân dân làm chủ.", "Nhà nước làm chủ, Đảng lãnh đạo, nhân dân quản lý.", "Đảng lãnh đạo, Nhà nước quản lý, nhân dân làm chủ.", "Đảng và Nhà nước lãnh đạo, quản lý, nhân dân làm chủ."], "ans": 2, "note": "Cẩn thận trật tự động từ kẻo bị đảo lộn: Đảng LÃNH ĐẠO — Nhà nước QUẢN LÝ — Nhân dân LÀM CHỦ.", "explain": "Cơ chế vận hành của hệ thống chính trị nước ta là: Đảng lãnh đạo, Nhà nước quản lý, nhân dân làm chủ."}, {"orig": 126, "topic": "duong_loi", "q": "Đổi mới chương trình, nội dung giáo dục theo hướng:", "options": ["Hiện đại, thiết thực, phù hợp với lứa tuổi, trình độ và ngành nghề", "Tinh giản, hiện đại, thiết thực, phù hợp với lứa tuổi, trình độ và ngành nghề", "Tinh giản, thiết thực, phù hợp với lứa tuổi, trình độ và ngành nghề", "Tinh giản, hiện đại, thiết thực, phù hợp với ngành nghề"], "ans": 1, "note": "Mẹo nhớ đủ 4 tính chất theo Nghị quyết 29-NQ/TW: 'Tinh giản, hiện đại, thiết thực, phù hợp với lứa tuổi, trình độ và ngành nghề' (các câu kia bị cắt bớt chữ).", "explain": "Đổi mới chương trình, nội dung giáo dục theo hướng tinh giản, hiện đại, thiết thực, phù hợp với lứa tuổi, trình độ và ngành nghề."}, {"orig": 127, "topic": "duong_loi", "q": "Hoàn thiện hệ thống giáo dục quốc dân theo hướng:", "options": ["Hệ thống giáo dục mở", "Học tập suốt đời và xây dựng xã hội học tập", "Xây dựng xã hội học tập", "Hệ thống giáo dục mở, học tập suốt đời và xây dựng xã hội học tập"], "ans": 3, "note": "Phương án D tổng hợp đầy đủ cả 3 nội dung ở A, B, C theo Nghị quyết 29-NQ/TW.", "explain": "Hoàn thiện hệ thống giáo dục quốc dân theo hướng hệ thống giáo dục mở, học tập suốt đời và xây dựng xã hội học tập."}, {"orig": 128, "topic": "duong_loi", "q": "Nội dung nào thể hiện quan điểm giáo dục và đào tạo là quốc sách hàng đầu?", "options": ["Mở rộng quy mô giáo dục và đào tạo", "Đầu tư cho giáo dục và đào tạo là đầu tư cho phát triển, được ưu tiên đi trước trong các chương trình phát triển kinh tế - xã hội", "Thực hiện công bằng xã hội trong giáo dục và đào tạo", "Xã hội hóa sự nghiệp giáo dục và đào tạo"], "ans": 1, "note": "Liên hệ Câu 93: Giáo dục là quốc sách hàng đầu nên đầu tư cho giáo dục được ưu tiên đi trước trong các chương trình phát triển KT-XH.", "explain": "Quan điểm giáo dục và đào tạo là quốc sách hàng đầu thể hiện ở việc coi đầu tư cho giáo dục là đầu tư cho phát triển, được ưu tiên đi trước."}, {"orig": 129, "topic": "duong_loi", "q": "Hạt nhân lãnh đạo của đại đoàn kết dân tộc là?", "options": ["Các tổ chức Đảng", "Các tổ chức chính trị - xã hội", "Mặt trận Tổ quốc Việt Nam", "Các đoàn thể"], "ans": 0, "note": "Phân biệt với Câu 120: Mặt trận Tổ quốc giữ vai trò tập hợp khối đại đoàn kết, còn 'hạt nhân lãnh đạo' của đại đoàn kết dân tộc là các tổ chức Đảng.", "explain": "Hạt nhân lãnh đạo của khối đại đoàn kết toàn dân tộc là các tổ chức Đảng (Đảng Cộng sản Việt Nam)."}, {"orig": 130, "topic": "tthcm", "q": "Hội nhập với nền kinh tế thế giới. Theo tư tưởng Hồ Chí Minh, động lực chủ yếu của sự phát triển nước ta?", "options": ["Phát huy sức mạnh đại đoàn kết dân tộc.", "Đẩy mạnh quá trình hội nhập quốc tế.", "Ra sức tranh thủ nguồn vốn đầu tư của nước ngoài.", "Nâng cao năng lực cạnh tranh của nền kinh tế."], "ans": 0, "note": "Trong tư tưởng Hồ Chí Minh, đại đoàn kết toàn dân tộc là động lực chủ yếu, quyết định thắng lợi của cách mạng và phát triển đất nước.", "explain": "Theo tư tưởng Hồ Chí Minh, động lực chủ yếu của sự phát triển đất nước ta là phát huy sức mạnh đại đoàn kết toàn dân tộc."}, {"orig": 131, "topic": "triet_hoc", "q": "Xét đến cùng, nhân tố có ý nghĩa quyết định sự thắng lợi của một trật tự xã hội mới là:", "options": ["Năng suất lao động", "Sức mạnh của luật pháp", "Hiệu quả hoạt động của hệ thống chính trị", "Sự điều hành và quản lý xã hội của Nhà nước"], "ans": 0, "note": "Luận điểm kinh điển của V.I.Lênin: Xét đến cùng, năng suất lao động là nhân tố quyết định sự thắng lợi của trật tự xã hội mới.", "explain": "V.I.Lênin khẳng định: Năng suất lao động, xét đến cùng, là cái quan trọng nhất, cái chủ yếu nhất bảo đảm cho thắng lợi của một trật tự xã hội mới."}, {"orig": 132, "topic": "ktct", "q": "So sánh kinh tế thị trường nói chung với kinh tế thị trường định hướng XHCN?", "options": ["Khác nhau hoàn toàn", "Giống nhau về bản chất chỉ khác về hình thức", "Vừa có đặc điểm chung vừa có đặc điểm riêng", "Nội dung giống nhau, chỉ khác nhau về bản chất nhà nước"], "ans": 2, "note": "Kinh tế thị trường định hướng XHCN vừa tuân theo các quy luật chung của kinh tế thị trường, vừa có đặc điểm riêng của định hướng XHCN.", "explain": "So với kinh tế thị trường nói chung, kinh tế thị trường định hướng XHCN ở Việt Nam vừa có những đặc điểm chung của kinh tế thị trường, vừa có những đặc điểm riêng mang tính định hướng XHCN."}, {"orig": 133, "topic": "cnxh_nhanuoc", "q": "Đổi mới hệ thống chính trị ở nước ta hiện nay là:", "options": ["Đổi mới mục tiêu, con đường xã hôi chủ nghĩa", "Đổi mới nội dung, phương thức hoạt động, tổ chức cán bộ và quan hệ giữa các tổ chức trong hệ thống chính trị", "Thay đổi hệ thống tư duy lý luận", "Đa nguyên chính trị, đa đảng đối lập"], "ans": 1, "note": "Đổi mới hệ thống chính trị ở nước ta KHÔNG thay đổi mục tiêu XHCN và KHÔNG đa nguyên đa đảng.", "explain": "Đổi mới hệ thống chính trị ở nước ta hiện nay là đổi mới nội dung, phương thức hoạt động, tổ chức cán bộ và mối quan hệ giữa các tổ chức trong hệ thống chính trị."}, {"orig": 134, "topic": "cnxh_nhanuoc", "q": "Điền từ còn thiếu vào chỗ trống: Nhà nước XHCN vừa có bản chất giai cấp công nhân, vừa có tính nhân dân rộng rãi và tính [……] sâu sắc", "options": ["Giai cấp", "Dân tộc", "Nhân đạo", "Cộng đồng"], "ans": 1, "note": "Bộ 3 đặc trưng bản chất của Nhà nước XHCN Việt Nam: Bản chất giai cấp công nhân + Tính nhân dân rộng rãi + Tính dân tộc sâu sắc.", "explain": "Nhà nước XHCN vừa mang bản chất giai cấp công nhân, vừa có tính nhân dân rộng rãi và tính dân tộc sâu sắc."}, {"orig": 135, "topic": "cnxh_nhanuoc", "q": "Nhà nước pháp quyền XHCN quản lý mọi mặt của đời sống xã hội chủ yếu bằng gì?", "options": ["Đường lối, chính sách", "Tuyên truyền, giáo dục", "Hiến pháp, pháp luật", "Cả a, b, c đều đúng"], "ans": 2, "note": "Bẫy 'Cả a, b, c đều đúng'! Đề hỏi Nhà nước pháp quyền quản lý chủ yếu bằng gì -> phải là 'Hiến pháp, pháp luật'.", "explain": "Nhà nước pháp quyền XHCN quản lý mọi mặt của đời sống xã hội chủ yếu bằng Hiến pháp và pháp luật."}, {"orig": 136, "topic": "tthcm", "q": "Chọn đáp án sai. Hồ Chí Minh tiếp thu những giá trị tư tưởng nào?", "options": ["Những mặt tích cực của Nho giáo.", "Tư tưởng vị tha của Phật giáo.", "Tinh hoa văn hóa nhân loại", "Tư tưởng của Khổng Tử về “ một xã hội bình yên không bao giờ thay đổi…”"], "ans": 3, "note": "Chú ý đề yêu cầu 'Chọn đáp án sai'! Hồ Chí Minh phê phán tư tưởng bảo thủ, trì trệ 'không bao giờ thay đổi' của Khổng Tử.", "explain": "Hồ Chí Minh tiếp thu mặt tích cực của Nho giáo nhưng phê phán tư tưởng bảo thủ, bất biến ('một xã hội bình yên không bao giờ thay đổi...'), nên D là đáp án sai."}, {"orig": 137, "topic": "tthcm", "q": "Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh:", "options": ["Cách mạng giải phóng dân tộc giành thắng lợi đồng thời với thắng lợi cách mạng vô sản ở chính quốc.", "Thắng lợi của cách mạng vô sản ở thuộc địa phải phụ thuộc vào thắng lợi của cách mạng vô sản ở chính quốc.", "Thắng lợi của cách mạng vô sản tồn tại song song với thắng lợi của các cuộc cách mạng tư sản", "Cách mạng giải phóng dân tộc ở thuộc địa có khả năng giành được thắng lợi trước cách mạng Vô sản ở chính quốc."], "ans": 3, "note": "Luận điểm sáng tạo nổi tiếng của Hồ Chí Minh: cách mạng thuộc địa không thụ động chờ chính quốc mà có khả năng thắng lợi trước.", "explain": "Hồ Chí Minh khẳng định cách mạng giải phóng dân tộc ở thuộc địa có tính chủ động, sáng tạo và có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc."}, {"orig": 138, "topic": "ktct", "q": "Tác dụng quy luật giá trị", "options": ["Điều tiết sản xuất, lưu thông hàng hóa", "Kích thích cải tiến công nghệ", "Phân hóa những người sản xuất thành người giàu", "Cả a, b, c đều đúng"], "ans": 3, "note": "Quy luật giá trị có đủ 3 tác dụng: điều tiết sản xuất & lưu thông; kích thích cải tiến kỹ thuật; phân hóa giàu - nghèo.", "explain": "Tác dụng của quy luật giá trị gồm: điều tiết sản xuất và lưu thông hàng hóa; kích thích cải tiến kỹ thuật, tăng năng suất lao động; phân hóa những người sản xuất thành giàu và nghèo."}, {"orig": 139, "topic": "triet_hoc", "q": "Phương thức sản xuất là thể thống nhất của các nhân tố nào?", "options": ["Quan hệ sản xuất và kiến trúc thượng tầng", "Quan hệ sản xuất và lực lượng sản xuất", "Cơ sở hạ tầng và kiến trúc thượng tầng", "Lực lượng sản xuất và cơ sở hạ tầng."], "ans": 1, "note": "Phương thức sản xuất = Lực lượng sản xuất + Quan hệ sản xuất (đừng nhầm với Cơ sở hạ tầng + Kiến trúc thượng tầng).", "explain": "Phương thức sản xuất là sự thống nhất biện chứng giữa lực lượng sản xuất ở một trình độ nhất định và quan hệ sản xuất tương ứng."}, {"orig": 140, "topic": "triet_hoc", "q": "Chủ nghĩa Mác - Lênin bao gồm:", "options": ["2 bộ phận", "3 bộ phận", "4 bộ phận", "5 bộ phận"], "ans": 1, "note": "Liên hệ Câu 12: Chủ nghĩa Mác-Lênin gồm 3 bộ phận (Triết học, Kinh tế chính trị, CNXHKH).", "explain": "Chủ nghĩa Mác-Lênin bao gồm 3 bộ phận cấu thành cơ bản."}, {"orig": 141, "topic": "tthcm", "q": "Trong quá trình hình thành và phát triển tư tưởng Hồ Chí Minh, thời kỳ nào là thời kỳ hình thành về cơ bản tư tưởng cách mạng Việt Nam?", "options": ["1911 – 1920", "1921 – 1930", "1930 – 1941", "1941 - 1969"], "ans": 1, "note": "Giai đoạn 1921–1930 là thời kỳ hình thành về cơ bản tư tưởng cách mạng Việt Nam (đối chiếu Câu 86 & Câu 101).", "explain": "Thời kỳ 1921–1930 là giai đoạn hình thành về cơ bản tư tưởng Hồ Chí Minh về cách mạng Việt Nam."}, {"orig": 142, "topic": "duong_loi", "q": "Sức mạnh dân tộc bao gồm những yếu tố chủ yếu nào?", "options": ["Chủ nghĩa yêu nước", "Ý thức tự lực, tự cường.", "Tinh thần đoàn kết", "Cả a, b, c"], "ans": 3, "note": "Sức mạnh dân tộc bao gồm chủ nghĩa yêu nước, ý thức tự lực tự cường và tinh thần đoàn kết toàn dân.", "explain": "Sức mạnh dân tộc Việt Nam bao gồm chủ nghĩa yêu nước, ý thức tự lực, tự cường và tinh thần đoàn kết truyền thống."}, {"orig": 143, "topic": "duong_loi", "q": "Tiếp tục đổi mới mạnh mẽ và đồng bộ các yếu tố cơ bản của giáo dục, đào tạo theo hướng:", "options": ["Coi trọng phát triển phẩm chất của người học", "Coi trọng phát triển năng lực của người học", "Coi trọng phát triển phẩm chất, năng lực của người học", "Coi trọng phát triển phẩm chất của người học và người dạy."], "ans": 2, "note": "Theo Nghị quyết 29-NQ/TW: phải có đủ cả 2 vế 'phẩm chất, năng lực' của người học.", "explain": "Giáo dục và đào tạo đổi mới mạnh mẽ theo hướng coi trọng phát triển toàn diện phẩm chất và năng lực của người học."}, {"orig": 144, "topic": "ktct", "q": "Để nền kinh tế vận động theo đúng định hướng xã hội chủ nghĩa thì:", "options": ["Kinh tế nhà nước phải giữ vai trò chủ đạo", "Hạn chế mở rộng quan hệ sản xuất tư bản chủ nghĩa", "Chuyển kinh tế cá thể vào kinh tế tập thể", "Nhà nước phải độc quyền trong những ngành kinh tế quan trọng"], "ans": 0, "note": "Trong nền kinh tế thị trường định hướng XHCN, kinh tế nhà nước giữ vai trò chủ đạo để định hướng, điều tiết nền kinh tế.", "explain": "Để nền kinh tế vận động theo đúng định hướng XHCN, kinh tế nhà nước phải giữ vai trò chủ đạo."}, {"orig": 145, "topic": "triet_hoc", "q": "Chọn câu trả lời đúng. Trong các hình thức cơ bản của hoạt động thực tiễn, hình thức nào là quan trọng nhất?", "options": ["Sản xuất vật chất", "Chính trị xã hội", "Thực nghiệm khoa học", "Cả a, b, c đều đúng"], "ans": 0, "note": "Thực tiễn có 3 hình thức cơ bản, trong đó hoạt động sản xuất vật chất là hình thức cơ bản và quan trọng nhất.", "explain": "Trong 3 hình thức cơ bản của hoạt động thực tiễn (sản xuất vật chất, chính trị - xã hội, thực nghiệm khoa học), sản xuất vật chất là quan trọng nhất."}, {"orig": 146, "topic": "triet_hoc", "q": "Trong quan hệ sản xuất, quan hệ nào giữ vao trò quyết định:", "options": ["Quan hệ sở hữu tư liệu sản xuất", "Quan hệ tổ chức, quản lý quá trình sản xuất", "Quan hệ phân phối sản phẩm", "Quan hệ sở hữu tư nhân về tư liệu sản xuất"], "ans": 0, "note": "Trong 3 mặt của QHSX (sở hữu, quản lý, phân phối), quan hệ sở hữu về tư liệu sản xuất giữ vai trò quyết định.", "explain": "Trong quan hệ sản xuất, quan hệ sở hữu về tư liệu sản xuất giữ vai trò quyết định, chi phối quan hệ tổ chức quản lý và quan hệ phân phối."}, {"orig": 147, "topic": "tthcm", "q": "Một trong những nguồn gốc của tư tưởng Hồ Chí Minh là tiếp thu:", "options": ["Tinh hoa văn hóa nhân loại", "Các giá trị văn hóa tiến bộ của thời kỳ Phục hưng", "Toàn bộ tư tưởng của các nhà khai sáng", "Tất cả đều sai"], "ans": 0, "note": "Đối chiếu Câu 148: Một trong những nguồn gốc lý luận của tư tưởng Hồ Chí Minh là tiếp thu tinh hoa văn hóa nhân loại.", "explain": "Tư tưởng Hồ Chí Minh được hình thành trên cơ sở kế thừa giá trị truyền thống dân tộc, tiếp thu tinh hoa văn hóa nhân loại và nhân tố chủ quan của Người."}, {"orig": 148, "topic": "tthcm", "q": "Tư tưởng Hồ Chí Minh được hình thành từ những nguồn gốc nào?", "options": ["Giá trị truyền thống của dân tộc Việt Nam.", "Tinh hoa văn hóa nhân loại (trong đó có chủ nghĩa Mác-Lênin).", "Những phẩm chất chủ quan của Hồ Chí Minh", "Cả A, B và C đều đúng."], "ans": 3, "note": "Gồm trọn vẹn 3 nguồn gốc hình thành tư tưởng Hồ Chí Minh (truyền thống dân tộc + tinh hoa văn hóa nhân loại + phẩm chất chủ quan của Bác).", "explain": "Tư tưởng Hồ Chí Minh được hình thành từ 3 nguồn gốc: giá trị truyền thống tốt đẹp của dân tộc Việt Nam, tinh hoa văn hóa nhân loại (đỉnh cao là chủ nghĩa Mác-Lênin) và những phẩm chất chủ quan của Hồ Chí Minh."}, {"orig": 149, "topic": "cnxh_nhanuoc", "q": "Tổ chức nào đóng vai trò trụ cột trong hệ thống chính trị ở nước ta hiện nay?", "options": ["Đảng CS Việt Nam", "Mặt trận tổ chức", "Nhà nước xã hội chủ nghĩa", "Các đoàn thể nhân dân"], "ans": 2, "note": "Phân biệt vai trò trong hệ thống chính trị: Đảng là lực lượng lãnh đạo, còn Nhà nước XHCN đóng vai trò 'trụ cột'.", "explain": "Trong hệ thống chính trị ở nước ta hiện nay, Nhà nước xã hội chủ nghĩa đóng vai trò trụ cột, là công cụ chủ yếu để thực hiện quyền làm chủ của nhân dân."}, {"orig": 150, "topic": "tthcm", "q": "Các loại kẻ thù cần phải đánh đổ trong quá trình giải phóng dân tộc, giải phóng giai cấp, giải phóng con người theo tư tưởng Hồ Chí Minh là:", "options": ["Đế quốc, thực dân và tay sai của chúng", "Nghèo nàn dốt nát, lạc hậu", "Chủ nghĩa cá nhân dưới mọi hình thức", "Tất cả phương án trên đều đúng"], "ans": 3, "note": "Gồm cả 3 loại kẻ thù: giặc ngoại xâm (đế quốc, thực dân, tay sai), giặc đói/giặc dốt (nghèo nàn, lạc hậu) và giặc nội xâm (chủ nghĩa cá nhân).", "explain": "Theo tư tưởng Hồ Chí Minh, các loại kẻ thù cần đánh đổ gồm: đế quốc, thực dân và tay sai; nghèo nàn, dốt nát, lạc hậu; và chủ nghĩa cá nhân dưới mọi hình thức."}, {"orig": 151, "topic": "tthcm", "q": "Cơ sở hình thành tư tưởng Hồ Chí Minh về đại đoàn kết dân tộc", "options": ["Truyền thống yêu nước, đoàn kết, nhân nghĩa, tương thân, tương ái của dân tộc ta", "Tổng kết những kinh nghiệm của phong trào cách mạng Việt Nam và phong trào cách mạng thế giới cuối thế kỉ XIX - đầu thế kỉ XX", "Quan điểm của chủ nghĩa Mác-Lênin", "Cả a, b, c đều đúng."], "ans": 3, "note": "Gồm cả 3 cơ sở: truyền thống đoàn kết dân tộc, tổng kết kinh nghiệm thực tiễn và quan điểm của chủ nghĩa Mác-Lênin.", "explain": "Cơ sở hình thành tư tưởng Hồ Chí Minh về đại đoàn kết dân tộc bao gồm truyền thống yêu nước - nhân nghĩa của dân tộc, thực tiễn cách mạng Việt Nam - thế giới và lý luận chủ nghĩa Mác-Lênin."}, {"orig": 152, "topic": "triet_hoc", "q": "Biển hiện nào sau đây nói lên vai trò quyết định của sản xuất vật chất đối với sự tồn tại và phát triển xã hội:", "options": ["Sản xuất vật chất là cơ sở cho sự sinh tồn xã hội", "Sản xuất vật chất là cơ sở hình thành nên tất cả các hình thức quan hệ xã hội", "Sản xuất vật chất là cơ sở cho sự tiến bộ xã hội", "Tất cả các câu đều đúng"], "ans": 3, "note": "Sản xuất vật chất vừa duy trì sự sinh tồn, vừa hình thành các quan hệ xã hội và thúc đẩy sự tiến bộ xã hội.", "explain": "Vai trò quyết định của sản xuất vật chất biểu hiện ở cả 3 phương diện: là cơ sở cho sự sinh tồn xã hội, hình thành các quan hệ xã hội và quyết định sự tiến bộ xã hội."}, {"orig": 153, "topic": "triet_hoc", "q": "Mặt xã hội của phương thức sản xuất là gì?", "options": ["Cơ sở hạ tầng", "Quan hệ sản xuất", "Kiến trúc thượng tầng", "Lực lượng sản xuất"], "ans": 1, "note": "Đối chiếu Câu 83: Mặt tự nhiên của PTSX là Lực lượng sản xuất; Mặt xã hội của PTSX là Quan hệ sản xuất.", "explain": "Quan hệ sản xuất là mặt xã hội của phương thức sản xuất, biểu hiện mối quan hệ kinh tế giữa người với người trong quá trình sản xuất."}, {"orig": 154, "topic": "duong_loi", "q": "Đường lối chiến lược của cách mạng Việt Nam là đại đoàn kết toàn dân tộc dựa trên nền tảng?", "options": ["Liên minh giai cấp công nhân với giai cấp nông dân và đội ngũ trí thức", "Liên minh giai cấp công nhân với giai cấp nông dân và tầng lớp trí thức", "Liên minh giai cấp công nhân với giai cấp nông dân", "Liên minh giai cấp công nhân với đội ngũ trí thức"], "ans": 0, "note": "Bẫy câu chữ rất tinh vi giữa A ('đội ngũ trí thức') và B ('tầng lớp trí thức')! Văn kiện Đảng luôn dùng cụm từ 'đội ngũ trí thức'.", "explain": "Đường lối chiến lược của cách mạng Việt Nam là đại đoàn kết toàn dân tộc trên nền tảng liên minh giai cấp công nhân với giai cấp nông dân và đội ngũ trí thức."}, {"orig": 155, "topic": "ktct", "q": "Thành phần kinh tế tư bản tư nhân dựa trên", "options": ["Sở hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất", "Hội chung vốn", "Công ty tư nhân tư bản", "Cả a, b, c"], "ans": 0, "note": "Thành phần kinh tế tư bản tư nhân dựa trên hình thức sở hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất.", "explain": "Kinh tế tư bản tư nhân là thành phần kinh tế dựa trên sở hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất."}, {"orig": 156, "topic": "duong_loi", "q": "Đâu không là quan điểm của Đảng ta về việc giải quyết các vấn đề xã hội trong thời kỳ đổi mới:", "options": ["Kết hợp các mục tiêu kinh tế với mục tiêu xã hội", "Xây dựng và thể chế gắn kết kinh tế với tiến bộ, công bằng xã hội", "Đề ra chính sách làm phân hóa giàu nghèo ngày càng cao giữa các tầng lớp dân cư", "Coi trọng chỉ tiêu GDP bình quân đầu người gắn với chi tiêu phát triển con người (HDI)"], "ans": 2, "note": "Chú ý từ phủ định 'Đâu không là quan điểm': Đảng chủ trương thu hẹp khoảng cách giàu nghèo, bảo đảm tiến bộ và công bằng xã hội.", "explain": "Đảng ta chủ trương gắn tăng trưởng kinh tế với tiến bộ và công bằng xã hội, giảm nghèo bền vững, không đề ra chính sách làm phân hóa giàu nghèo ngày càng cao."}, {"orig": 157, "topic": "tthcm", "q": "Các lực lượng thực hiện giải phóng dân tộc, giải phóng giai cấp, giải phóng con người theo tư tưởng Hồ Chí Minh là:", "options": ["Đảng Cộng sản", "Khối đại đoàn kết dân tộc, đoàn kết toàn dân mà nòng cốt là liên minh công – nông – tri thức", "Các lực lượng cách mạng", "Cả a, b, c đều đúng"], "ans": 3, "note": "Sự nghiệp giải phóng dân tộc, giải phóng giai cấp và giải phóng con người cần sức mạnh tổng hợp của Đảng, khối đại đoàn kết toàn dân tộc và các lực lượng cách mạng.", "explain": "Theo tư tưởng Hồ Chí Minh, lực lượng thực hiện sự nghiệp giải phóng dân tộc, giải phóng giai cấp, giải phóng con người gồm Đảng Cộng sản, khối đại đoàn kết dân tộc (nòng cốt công - nông - trí thức) và các lực lượng cách mạng."}];
+
+    const TOPIC_LABELS = {
+      triet_hoc: "Triết học",
+      ktct: "Kinh tế CT",
+      tthcm: "Tư tưởng HCM",
+      cnxh_nhanuoc: "CNXH & Nhà nước",
+      duong_loi: "Đường lối Đảng"
+    };
+
+    const ROASTS_SPICY = {
+      general: [
+        ["🤡", "NHÂN PHẨM HƠI YẾU!", "Chọn đáp án bằng niềm tin à bạn hiền? Đọc kỹ phần lưu ý ngay trên câu hỏi đi nào!"],
+        ["💀", "GIẢNG VIÊN KHÓC THÉT!", "Thầy cô dạy môn Chính trị mà thấy pha bấm này chắc trầm cảm mất 3 ngày..."],
+        ["🙈", "NHẮM MẮT BẤM BỪA À?", "Đề bẫy nhẹ như lông hồng mà bạn nhảy thẳng vào không trượt phát nào luôn á!"],
+        ["📉", "TÍN HIỆU VŨ TRỤ SAI RỒI!", "Câu này nghe cũng có lý... nếu bạn đang sống ở vũ trụ song song!"],
+        ["🫠", "Ủa ALO BẠN ƠI?", "Tay nhanh hơn não rồi! Dừng lại 3 giây đọc kỹ từng chữ xem nào!"],
+        ["🧠", "ĐANG TREO MÁY À?", "Não bộ đang bảo trì hay sao mà câu này cũng chọn trật lất vậy trời?"],
+        ["🎲", "TUNG ĐỒNG XU THẤT BẠI!", "Đã bảo không biết thì đọc phần Lưu ý ngay bên trên rồi mà... sao vẫn chọn trật vậy?!"],
+        ["🔥", "CÚ LỪA NGOẠN MỤC!", "Tự tin là tốt, nhưng tự tin chọn đáp án sai thì hơi tốn thời gian ôn lại nha!"],
+        ["🥲", "XIN VĨNH BIỆT CỤ!", "Một phút mặc niệm cho điểm chuyên cần của bạn sau cú click định mệnh này."]
+      ],
+      triet_hoc: [
+        ["🌌", "VẬT CHẤT QUYẾT ĐỊNH Ý THỨC!", "Ý thức của bạn vừa bay hơi khỏi thực tại khách quan rồi, quay về mặt đất ngay!"],
+        ["🌀", "XOÁY ỐC BỊ LỖI NHỊP!", "Chưa tích lũy đủ về lượng mà đã đòi nhảy vọt về chất là toang rồi bạn ơi!"]
+      ],
+      ktct: [
+        ["💸", "MẤT SẠCH GIÁ TRỊ THẶNG DƯ!", "Tính quy luật giá trị với cung - cầu kiểu này thì nhà tư bản cũng phải lắc đầu!"],
+        ["📊", "CUNG CẦU LỆCH PHA!", "Hàng khan hiếm hay dư thừa mà bạn chốt giá ngược đời thế này?!"]
+      ],
+      tthcm: [
+        ["⭐", "XEM LẠI TƯ TƯỞNG HỒ CHÍ MINH!", "Mốc thời gian và luận điểm của Bác rõ ràng thế kia mà vẫn nhầm được, tài thật!"],
+        ["📜", "ĐỌC KỸ TỪNG CHỮ CỦA BÁC!", "Chỉ lệch một hai từ khóa là đổi cả đáp án rồi, cẩn thận kẻo sập bẫy nhé!"]
+      ],
+      cnxh_nhanuoc: [
+        ["🏛️", "SAI CƠ CẤU NHÀ NƯỚC!", "Đảng lãnh đạo, Nhà nước quản lý, nhân dân làm chủ — đừng đảo vai nữa bạn ơi!"],
+        ["⚙️", "LỆCH PHA LLSX - QHSX!", "Quan hệ sản xuất chưa phù hợp với lực lượng sản xuất rồi, chỉnh lại ngay!"]
+      ],
+      duong_loi: [
+        ["🚩", "NHẦM MỐC ĐẠI HỘI ĐẢNG!", "Đại hội VII, IX, X mỗi kỳ có một từ khóa riêng, đọc lại phần Lưu ý ngay nhé!"],
+        ["📚", "QUỐC SÁCH HÀNG ĐẦU MÀ QUÊN À?", "Giáo dục - đào tạo và quốc phòng - an ninh rành rành thế kia mà vẫn bấm trật!"]
+      ]
+    };
+
+    const ROASTS_MILD = [
+      ["😅", "Suýt đúng rồi!", "Hơi nhầm một xíu thôi, đọc kỹ lại câu hỏi và phần lưu ý bên dưới nhé!"],
+      ["🤔", "Chưa chính xác!", "Đáp án này dễ gây nhầm lẫn, xem lại giải thích để nhớ chắc hơn nha."],
+      ["💡", "Bị đề bẫy nhẹ rồi!", "Chú ý các từ khóa bẫy và phần Lưu ý gắn ngay trên câu hỏi nhé!"],
+      ["📘", "Ôn lại câu này nhé!", "Sai lúc ôn tập còn hơn sai lúc đi thi, lưu ý điểm này nha bạn."]
+    ];
+
+    const PRAISES = [
+      "Chuẩn không cần chỉnh! 👏",
+      "Quá tỉnh táo luôn! ⚡",
+      "Thủ khoa Chính trị đây rồi! 🏆",
+      "Chính xác tuyệt đối! 🎯",
+      "Bắt bài bẫy đề cực ngọt! 🔥"
+    ];
+
+    const STORAGE_KEY = "ct_2026_quiz_v1";
+
+    let state = {
+      mode: "practice", // 'practice' | 'exam'
+      shuffleQ: false,
+      shuffleOpt: false,
+      showNotes: true,
+      showKey: false,
+      roastLevel: "spicy", // 'spicy' | 'mild'
+      filter: "all",
+      search: "",
+      sound: true,
+      lightTheme: false,
+      answers: {}, // orig -> selected original option index
+      starred: {}, // orig -> true
+      streak: 0,
+      examSubmitted: false,
+      qOrder: RAW_QUESTIONS.map((_, i) => i),
+      optOrders: {} // orig -> array of original indices [0,1,2,3]
+    };
+
+    let lastRoastText = "";
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === "object") {
+          state = { ...state, ...saved };
+        }
+      } catch (e) {}
+      if (!Array.isArray(state.qOrder) || state.qOrder.length !== RAW_QUESTIONS.length) {
+        state.qOrder = RAW_QUESTIONS.map((_, i) => i);
+      }
+      ensureOptOrders();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function ensureOptOrders() {
+      RAW_QUESTIONS.forEach(q => {
+        if (!state.optOrders[q.orig] || state.optOrders[q.orig].length !== q.options.length) {
+          state.optOrders[q.orig] = q.options.map((_, idx) => idx);
+        }
+      });
+    }
+
+    function regenerateOrders() {
+      if (state.shuffleQ) {
+        state.qOrder = shuffleArray(RAW_QUESTIONS.map((_, i) => i));
+      } else {
+        state.qOrder = RAW_QUESTIONS.map((_, i) => i);
+      }
+
+      RAW_QUESTIONS.forEach(q => {
+        if (!state.shuffleOpt) {
+          state.optOrders[q.orig] = q.options.map((_, idx) => idx);
+        } else {
+          const joined = q.options.join(" | ").toLowerCase();
+          // Lock all 4 if options explicitly reference specific letters like "cả a, b", "cả b và c", "đáp án a và b", "a và b"
+          const hasPairLetterRef = /(cả a,\s*b\b|cả b và c|đáp án a và b|\ba và b\b)/.test(joined);
+          const lastOpt = q.options[q.options.length - 1].toLowerCase();
+          const lockLast = /^(cả a,\s*b,\s*c|cả ba|tất cả|các đáp án)/.test(lastOpt);
+
+          if (hasPairLetterRef) {
+            state.optOrders[q.orig] = q.options.map((_, idx) => idx);
+          } else if (lockLast && q.options.length === 4) {
+            const head = shuffleArray([0, 1, 2]);
+            state.optOrders[q.orig] = [...head, 3];
+          } else {
+            state.optOrders[q.orig] = shuffleArray(q.options.map((_, idx) => idx));
+          }
+        }
+      });
+    }
+
+    function playTone(isCorrect) {
+      if (!state.sound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(135, now + 0.22);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {}
+    }
+
+    function getRoast(topic) {
+      if (state.roastLevel === "mild") {
+        return ROASTS_MILD[Math.floor(Math.random() * ROASTS_MILD.length)];
+      }
+      const topicPool = ROASTS_SPICY[topic] || [];
+      const combined = [...topicPool, ...topicPool, ...ROASTS_SPICY.general];
+      let pick = combined[Math.floor(Math.random() * combined.length)];
+      let tries = 0;
+      while (pick[1] === lastRoastText && tries < 6) {
+        pick = combined[Math.floor(Math.random() * combined.length)];
+        tries++;
+      }
+      lastRoastText = pick[1];
+      return pick;
+    }
+
+    function showRoastToast(roastTuple) {
+      const toast = document.getElementById("roastToast");
+      document.getElementById("toastEmoji").textContent = roastTuple[0];
+      document.getElementById("toastTitle").textContent = roastTuple[1];
+      document.getElementById("toastMsg").textContent = roastTuple[2];
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3400);
+    }
+
+    function updateStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      RAW_QUESTIONS.forEach(q => {
+        const sel = state.answers[q.orig];
+        if (sel !== undefined) {
+          answered++;
+          if (sel === q.ans) correct++;
+          else wrong++;
+        }
+      });
+
+      const total = RAW_QUESTIONS.length;
+      document.getElementById("progressLabel").textContent = `Đã làm: ${answered} / ${total} câu`;
+
+      const showResults = state.mode === "practice" || state.examSubmitted;
+      document.getElementById("okCount").textContent = showResults ? `✓ ${correct}` : `✓ ?`;
+      document.getElementById("errCount").textContent = showResults ? `✕ ${wrong}` : `✕ ?`;
+      document.getElementById("streakCount").textContent = `🔥 ${state.streak}`;
+
+      if (showResults) {
+        document.getElementById("barOk").style.width = `${(correct / total) * 100}%`;
+        document.getElementById("barErr").style.width = `${(wrong / total) * 100}%`;
+      } else {
+        document.getElementById("barOk").style.width = `${(answered / total) * 100}%`;
+        document.getElementById("barErr").style.width = "0%";
+      }
+
+      const pills = document.querySelectorAll(".filter-pill");
+      const starredCount = Object.values(state.starred).filter(Boolean).length;
+      pills.forEach(p => {
+        const f = p.dataset.filter;
+        if (f === "all") p.textContent = `Tất cả (${total})`;
+        if (f === "unanswered") p.textContent = `Chưa làm (${total - answered})`;
+        if (f === "wrong") p.textContent = showResults ? `Câu sai (${wrong})` : `Câu sai`;
+        if (f === "starred") p.textContent = `Đánh dấu (${starredCount})`;
+      });
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById("quizList");
+      list.innerHTML = "";
+
+      const showResults = state.mode === "practice" || state.examSubmitted;
+      const revealAll = state.showKey;
+
+      const examBox = document.getElementById("examResultBox");
+      if (state.mode === "exam" && state.examSubmitted) {
+        let correct = 0;
+        RAW_QUESTIONS.forEach(q => {
+          if (state.answers[q.orig] === q.ans) correct++;
+        });
+        const score10 = ((correct / RAW_QUESTIONS.length) * 10).toFixed(2);
+        let verdict = "";
+        if (score10 >= 8.5) verdict = "Xuất sắc! Đề Chính trị này không làm khó được bạn 🏆";
+        else if (score10 >= 7.0) verdict = "Khá ổn áp! Ôn thêm mấy câu sai là qua môn ngon ơ 👍";
+        else if (score10 >= 5.0) verdict = "Vừa đủ qua cầu! Cẩn thận không rớt xuống sông nha 😅";
+        else verdict = "Báo động đỏ! Phải cày lại bộ đề này ngay kẻo toang 🚨";
+
+        examBox.style.display = "block";
+        examBox.innerHTML = `
+          <div style="font-size:13px;font-weight:700;color:var(--text-muted)">KẾT QUẢ THI THỬ</div>
+          <div class="exam-score">${score10} / 10 điểm</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Đúng ${correct} / ${RAW_QUESTIONS.length} câu</div>
+          <div style="font-size:13px;color:var(--warn);font-weight:600;">${verdict}</div>
+        `;
+      } else {
+        examBox.style.display = "none";
+      }
+
+      let visibleCount = 0;
+      const letters = ["A", "B", "C", "D"];
+      const query = (state.search || "").trim().toLowerCase();
+
+      state.qOrder.forEach((rawIdx, displayIdx) => {
+        const q = RAW_QUESTIONS[rawIdx];
+        const sel = state.answers[q.orig];
+        const isAnswered = sel !== undefined;
+        const isCorrect = isAnswered && sel === q.ans;
+        const isWrong = isAnswered && sel !== q.ans;
+
+        if (state.filter === "unanswered" && isAnswered) return;
+        if (state.filter === "wrong" && (!showResults || !isWrong)) return;
+        if (state.filter === "starred" && !state.starred[q.orig]) return;
+
+        if (query) {
+          const hay = `câu ${q.orig} ${q.q} ${q.options.join(" ")} ${q.note}`.toLowerCase();
+          if (!hay.includes(query)) return;
+        }
+
+        visibleCount++;
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `card-${q.orig}`;
+        if ((showResults && isCorrect) || revealAll) card.classList.add("is-correct");
+        if (showResults && isWrong) card.classList.add("is-wrong");
+
+        const optOrder = state.optOrders[q.orig] || [0, 1, 2, 3];
+
+        const optsHtml = optOrder.map((origOptIdx, posIdx) => {
+          let cls = "opt-btn";
+          if ((showResults && isAnswered) || revealAll) {
+            if (origOptIdx === q.ans) cls += " correct";
+            else if (isAnswered && origOptIdx === sel) cls += " wrong";
+          } else if (isAnswered && origOptIdx === sel) {
+            cls += " selected";
+          }
+          return `
+            <button class="${cls}" data-orig="${q.orig}" data-opt="${origOptIdx}">
+              <span class="opt-letter">${letters[posIdx]}</span>
+              <span>${q.options[origOptIdx]}</span>
+            </button>
+          `;
+        }).join("");
+
+        const inlineNoteHtml = state.showNotes && q.note ? `
+          <div class="inline-note">
+            <strong>📌 Lưu ý:</strong> ${q.note}
+          </div>
+        ` : "";
+
+        let feedbackHtml = "";
+        if ((showResults && isAnswered) || revealAll) {
+          const correctPos = optOrder.indexOf(q.ans);
+          const correctLetter = letters[correctPos] || "";
+          if (revealAll && !isAnswered) {
+            feedbackHtml = `
+              <div class="feedback-box ok-fb">
+                <div class="ok-header">👁️ Đáp án đúng: ${correctLetter}</div>
+                <div class="explain-text"><strong>Giải thích:</strong> ${q.explain}</div>
+              </div>
+            `;
+          } else if (isCorrect) {
+            const praise = PRAISES[q.orig % PRAISES.length];
+            feedbackHtml = `
+              <div class="feedback-box ok-fb">
+                <div class="ok-header">✅ ${praise}</div>
+                <div class="explain-text"><strong>Giải thích:</strong> ${q.explain}</div>
+              </div>
+            `;
+          } else {
+            const roast = getRoast(q.topic);
+            feedbackHtml = `
+              <div class="feedback-box wrong-fb">
+                <div class="roast-header">${roast[0]} ${roast[1]} — ${roast[2]}</div>
+                <div class="explain-text">
+                  <strong>Đáp án đúng là ${correctLetter}.</strong> ${q.explain}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Câu ${displayIdx + 1}/${RAW_QUESTIONS.length}</span>
+              <span class="q-orig">Đề gốc: Câu ${q.orig}</span>
+              <span class="q-topic">${TOPIC_LABELS[q.topic] || "Chính trị"}</span>
+            </div>
+            <button class="star-btn ${state.starred[q.orig] ? "starred" : ""}" data-star="${q.orig}" title="Đánh dấu câu hỏi">⭐</button>
+          </div>
+          <div class="q-text">${q.q}</div>
+          ${inlineNoteHtml}
+          <div class="options-list">${optsHtml}</div>
+          ${feedbackHtml}
+        `;
+
+        list.appendChild(card);
+      });
+
+      if (visibleCount === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:28px;margin-bottom:6px;">🎉</div>
+            <div style="font-weight:700;margin-bottom:4px;">Không có câu hỏi nào khớp bộ lọc hiện tại!</div>
+            <div style="font-size:13px;">Xóa ô tìm kiếm hoặc chuyển sang tab "Tất cả" để tiếp tục ôn luyện nhé.</div>
+          </div>
+        `;
+      }
+
+      updateStats();
+      syncControlsUI();
+    }
+
+    function syncControlsUI() {
+      document.body.classList.toggle("light", !!state.lightTheme);
+      document.getElementById("soundBtn").textContent = state.sound ? "🔊" : "🔇";
+
+      document.getElementById("modePractice").classList.toggle("active", state.mode === "practice");
+      document.getElementById("modeExam").classList.toggle("active", state.mode === "exam");
+
+      const btnQ = document.getElementById("btnShuffleQ");
+      btnQ.classList.toggle("on", state.shuffleQ);
+      btnQ.textContent = `🔀 Đảo câu: ${state.shuffleQ ? "Bật" : "Tắt"}`;
+
+      const btnO = document.getElementById("btnShuffleOpt");
+      btnO.classList.toggle("on", state.shuffleOpt);
+      btnO.textContent = `🎲 Đảo đáp án: ${state.shuffleOpt ? "Bật" : "Tắt"}`;
+
+      const btnN = document.getElementById("btnShowNotes");
+      btnN.classList.toggle("note-on", state.showNotes);
+      btnN.textContent = `📌 Lưu ý sẵn: ${state.showNotes ? "Bật" : "Tắt"}`;
+
+      const btnK = document.getElementById("btnShowKey");
+      btnK.classList.toggle("on", state.showKey);
+      btnK.textContent = `👁️ Đáp án nhanh: ${state.showKey ? "Bật" : "Tắt"}`;
+
+      const btnR = document.getElementById("btnRoast");
+      btnR.classList.toggle("roast-on", state.roastLevel === "spicy");
+      btnR.textContent = state.roastLevel === "spicy" ? "😈 Trêu sai: Gắt" : "😇 Trêu sai: Nhẹ";
+
+      document.getElementById("searchInput").value = state.search || "";
+
+      document.querySelectorAll(".filter-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.filter === state.filter);
+      });
+
+      const mainBtn = document.getElementById("mainActionBtn");
+      if (state.mode === "exam" && !state.examSubmitted) {
+        const answeredCount = Object.keys(state.answers).length;
+        mainBtn.textContent = `📩 Nộp bài & Chấm điểm (${answeredCount}/${RAW_QUESTIONS.length})`;
+      } else {
+        mainBtn.textContent = "🎲 Trộn đề & Làm lượt mới";
+      }
+    }
+
+    document.getElementById("quizList").addEventListener("click", (e) => {
+      const starBtn = e.target.closest("[data-star]");
+      if (starBtn) {
+        const orig = Number(starBtn.dataset.star);
+        state.starred[orig] = !state.starred[orig];
+        saveState();
+        renderQuiz();
+        return;
+      }
+
+      const optBtn = e.target.closest(".opt-btn");
+      if (!optBtn) return;
+
+      const orig = Number(optBtn.dataset.orig);
+      const optIdx = Number(optBtn.dataset.opt);
+      const q = RAW_QUESTIONS.find(item => item.orig === orig);
+      if (!q) return;
+
+      if (state.mode === "exam" && state.examSubmitted) return;
+
+      state.answers[orig] = optIdx;
+
+      if (state.mode === "practice") {
+        const isRight = optIdx === q.ans;
+        if (isRight) {
+          state.streak += 1;
+          playTone(true);
+        } else {
+          state.streak = 0;
+          playTone(false);
+          if (navigator.vibrate) navigator.vibrate([55, 35, 55]);
+          const roast = getRoast(q.topic);
+          showRoastToast(roast);
+        }
+        saveState();
+        renderQuiz();
+        if (!isRight) {
+          const updatedCard = document.getElementById(`card-${orig}`);
+          if (updatedCard) {
+            updatedCard.classList.remove("shake");
+            void updatedCard.offsetWidth;
+            updatedCard.classList.add("shake");
+          }
+        }
+      } else {
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    document.getElementById("modePractice").addEventListener("click", () => {
+      state.mode = "practice";
+      state.examSubmitted = false;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("modeExam").addEventListener("click", () => {
+      if (state.mode !== "exam") {
+        state.mode = "exam";
+        state.examSubmitted = false;
+        state.showKey = false;
+        state.answers = {};
+        state.streak = 0;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    document.getElementById("btnShuffleQ").addEventListener("click", () => {
+      state.shuffleQ = !state.shuffleQ;
+      regenerateOrders();
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("btnShuffleOpt").addEventListener("click", () => {
+      state.shuffleOpt = !state.shuffleOpt;
+      regenerateOrders();
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("btnShowNotes").addEventListener("click", () => {
+      state.showNotes = !state.showNotes;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("btnShowKey").addEventListener("click", () => {
+      state.showKey = !state.showKey;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("btnRoast").addEventListener("click", () => {
+      state.roastLevel = state.roastLevel === "spicy" ? "mild" : "spicy";
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (confirm("Xóa toàn bộ đáp án đã chọn để làm lại từ đầu?")) {
+        state.answers = {};
+        state.streak = 0;
+        state.examSubmitted = false;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("filterRow").addEventListener("click", (e) => {
+      const pill = e.target.closest(".filter-pill");
+      if (!pill) return;
+      state.filter = pill.dataset.filter;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById("soundBtn").addEventListener("click", () => {
+      state.sound = !state.sound;
+      saveState();
+      syncControlsUI();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.lightTheme = !state.lightTheme;
+      saveState();
+      syncControlsUI();
+    });
+
+    document.getElementById("scrollTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("mainActionBtn").addEventListener("click", () => {
+      if (state.mode === "exam" && !state.examSubmitted) {
+        const answeredCount = Object.keys(state.answers).length;
+        if (answeredCount < RAW_QUESTIONS.length) {
+          if (!confirm(`Bạn mới làm ${answeredCount}/${RAW_QUESTIONS.length} câu. Vẫn nộp bài ngay chứ?`)) {
+            return;
+          }
+        }
+        state.examSubmitted = true;
+        saveState();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        state.answers = {};
+        state.streak = 0;
+        state.examSubmitted = false;
+        state.shuffleQ = true;
+        state.shuffleOpt = true;
+        regenerateOrders();
+        saveState();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    loadState();
+    renderQuiz();
+  </script>
+</body>
+</html>
